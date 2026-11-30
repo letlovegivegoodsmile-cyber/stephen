@@ -37,23 +37,70 @@ function nextBookingId() {
 const isAdminPage = document.body.classList.contains('admin-page');
 
 /* ============================================================
-   LANGUAGE (index only)
+   LANGUAGE TOGGLE (5 seconds circle swap)
    ============================================================ */
 let currentLang = 'fr';
+let isSwitchingLang = false;
 
 function toggleLanguage() {
-  currentLang = currentLang === 'fr' ? 'en' : 'fr';
+  if (isSwitchingLang) return; // Prevent double clicks
   
-  // Update the Ring Text
-  const langText = document.getElementById('currentLangText');
-  if (langText) langText.textContent = currentLang === 'fr' ? 'FR' : 'EN';
+  // If not on index, just swap immediately
+  if (isAdminPage) {
+    performLanguageSwap();
+    return;
+  }
 
-  // Translate all elements
+  // Show the language switch buffer
+  isSwitchingLang = true;
+  const overlay = document.getElementById('dashboardOverlay');
+  const langScreen = document.getElementById('langSwitchScreen');
+  const bufferScreen = document.getElementById('bufferScreen');
+  const dashboardPanel = document.getElementById('dashboardPanel');
+  const logoutScreen = document.getElementById('logoutScreen');
+  const langSwitchText = document.getElementById('langSwitchText');
+  const fill = document.getElementById('langSwitchFill');
+
+  const nextLang = currentLang === 'fr' ? 'en' : 'fr';
+  
+  langSwitchText.textContent = nextLang === 'en' ? 'Switching to English...' : 'Passage en Français...';
+  
+  overlay.classList.add('active');
+  bufferScreen.classList.remove('active');
+  dashboardPanel.classList.remove('active');
+  logoutScreen.classList.remove('active');
+  langScreen.classList.add('active');
+
+  fill.style.transition = 'none';
+  fill.style.width = '0%';
+  
+  setTimeout(() => {
+    fill.style.transition = 'width 5s linear';
+    fill.style.width = '100%';
+  }, 50);
+
+  setTimeout(() => {
+    performLanguageSwap(nextLang);
+    langScreen.classList.remove('active');
+    isSwitchingLang = false;
+    
+    // Close overlay if not logged in, or reopen panel if logged in
+    if (sessionStorage.getItem('client_logged_in') === 'true') {
+      dashboardPanel.classList.add('active');
+    } else {
+      overlay.classList.remove('active');
+    }
+  }, 5000); // 5 Seconds
+}
+
+function performLanguageSwap(forcedLang = null) {
+  currentLang = forcedLang || (currentLang === 'fr' ? 'en' : 'fr');
+  
+  document.getElementById('currentLangText').textContent = currentLang === 'fr' ? 'FR' : 'EN';
   document.querySelectorAll('[data-fr]').forEach(el => {
     const fr = el.getAttribute('data-fr'), en = el.getAttribute('data-en');
     if (fr && en) el.textContent = currentLang === 'fr' ? fr : en;
   });
-  
   const btn = document.getElementById('loginBtn');
   if (btn) btn.textContent = currentLang === 'fr' ? 'Connexion' : 'Log in';
   
@@ -62,19 +109,20 @@ function toggleLanguage() {
 }
 
 /* ============================================================
-   MODAL UTILS (index only)
+   MODAL UTILS
    ============================================================ */
 function openLogin() { document.getElementById('loginModal')?.classList.add('active'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('active'); }
 function openBookingForm() { document.getElementById('bookingModal')?.classList.add('active'); }
 
 /* ============================================================
-   CUSTOMER LOGIN + BUFFER + DASHBOARD (index only)
+   CUSTOMER LOGIN + BUFFER + DASHBOARD
    ============================================================ */
 function handleLogin() {
   const user = document.getElementById('loginUser').value.trim();
   const pass = document.getElementById('loginPass').value.trim();
   if (user === 'client' && pass === 'client123') {
+    sessionStorage.setItem('client_logged_in', 'true');
     closeModal('loginModal');
     startCustomerBuffer(user); 
   } else {
@@ -86,32 +134,36 @@ let bufferTimeout = null;
 function startCustomerBuffer(username) {
   const overlay = document.getElementById('dashboardOverlay');
   const bufferScreen = document.getElementById('bufferScreen');
+  const langScreen = document.getElementById('langSwitchScreen');
   const dashboardPanel = document.getElementById('dashboardPanel');
+  const logoutScreen = document.getElementById('logoutScreen');
   const bufferText = document.getElementById('bufferText');
   const fillEl = document.getElementById('bufferFill');
   
   if (!overlay) return;
   overlay.classList.add('active');
   bufferScreen.classList.add('active');
+  langScreen.classList.remove('active');
   dashboardPanel.classList.remove('active');
+  logoutScreen.classList.remove('active');
 
   const displayName = username.charAt(0).toUpperCase() + username.slice(1);
   
+  // Neat Welcome Message (No Fluxbank Logo)
   bufferText.innerHTML = currentLang === 'fr' 
-    ? `Bienvenue, <strong style="color:var(--gold); font-size:1.2rem;">${displayName}</strong> !` 
-    : `Welcome, <strong style="color:var(--gold); font-size:1.2rem;">${displayName}</strong>!`;
+    ? `Bienvenue, <strong style="color:var(--gold); font-size:2.8rem;">${displayName}</strong>` 
+    : `Welcome, <strong style="color:var(--gold); font-size:2.8rem;">${displayName}</strong>`;
 
   fillEl.style.transition = 'none';
   fillEl.style.width = '0%';
   
   setTimeout(() => {
-    fillEl.style.transition = 'width 9s ease-in-out'; // 9 Seconds smooth fill
+    fillEl.style.transition = 'width 9s cubic-bezier(0.22, 1, 0.36, 1)';
     fillEl.style.width = '100%';
   }, 50);
 
   if (bufferTimeout) clearTimeout(bufferTimeout);
   
-  // Wait exactly 9 seconds
   bufferTimeout = setTimeout(() => {
     bufferScreen.classList.remove('active');
     dashboardPanel.classList.add('active');
@@ -119,11 +171,35 @@ function startCustomerBuffer(username) {
   }, 9000);
 }
 
-function closeDashboard() {
-  document.getElementById('dashboardOverlay')?.classList.remove('active');
-  document.getElementById('bufferScreen')?.classList.remove('active');
-  document.getElementById('dashboardPanel')?.classList.remove('active');
-  if (bufferTimeout) { clearTimeout(bufferTimeout); bufferTimeout = null; }
+/* ============================================================
+   LOGOUT SCREEN (Goodbye)
+   ============================================================ */
+function triggerLogout() {
+  const overlay = document.getElementById('dashboardOverlay');
+  const bufferScreen = document.getElementById('bufferScreen');
+  const langScreen = document.getElementById('langSwitchScreen');
+  const dashboardPanel = document.getElementById('dashboardPanel');
+  const logoutScreen = document.getElementById('logoutScreen');
+  const logoutText = document.getElementById('logoutText');
+
+  if (!overlay) return;
+  
+  // Format Welcome Text for Logout
+  logoutText.innerHTML = currentLang === 'fr' 
+    ? `Au revoir, <strong style="color:var(--gold);">Client</strong>` 
+    : `Goodbye, <strong style="color:var(--gold);">Client</strong>`;
+
+  // Show Logout Screen
+  dashboardPanel.classList.remove('active');
+  bufferScreen.classList.remove('active');
+  langScreen.classList.remove('active');
+  logoutScreen.classList.add('active');
+
+  setTimeout(() => {
+    logoutScreen.classList.remove('active');
+    overlay.classList.remove('active');
+    sessionStorage.removeItem('client_logged_in');
+  }, 3000); // 3 Seconds goodbye message
 }
 
 function renderCustomerDashboard() {
@@ -215,7 +291,7 @@ function submitBooking() {
 }
 
 /* ============================================================
-   TOUR DATES (index only)
+   TOUR DATES
    ============================================================ */
 const tourDates = [
   { date: '2026-12-15', venue: 'Olympia', city: 'Paris', status: 'sold' },
@@ -262,7 +338,7 @@ function renderTourDates() {
 }
 
 /* ============================================================
-   ADMIN PAGE LOGIC (admin.html only)
+   ADMIN PAGE LOGIC
    ============================================================ */
 function handleAdminLogin() {
   const user = document.getElementById('adminUser').value.trim();
@@ -273,26 +349,21 @@ function handleAdminLogin() {
     sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
     document.getElementById('loginView').style.display = 'none';
     
-    // Start Admin Buffer
     const overlay = document.getElementById('adminBufferOverlay');
-    const bufferScreen = document.getElementById('adminBufferScreen');
     const fillEl = document.getElementById('adminBufferFill');
     
     overlay.classList.add('active');
-    bufferScreen.classList.add('active');
     
     fillEl.style.transition = 'none';
     fillEl.style.width = '0%';
     
     setTimeout(() => {
-      fillEl.style.transition = 'width 6s ease-in-out'; // 6 Seconds smooth fill
+      fillEl.style.transition = 'width 6s ease-in-out';
       fillEl.style.width = '100%';
     }, 50);
 
-    // Wait exactly 6 seconds
     setTimeout(() => {
       overlay.classList.remove('active');
-      bufferScreen.classList.remove('active');
       showAdminDashboard();
     }, 6000);
     
