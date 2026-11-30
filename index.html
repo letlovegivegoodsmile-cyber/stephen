@@ -10,7 +10,7 @@
 <body>
 
 <div class="lang-bar">
-  <span>Langue</span>
+  <span data-fr="Langue" data-en="Language">Langue</span>
   <div class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
     <span id="currentLangText">FR</span>
   </div>
@@ -131,7 +131,7 @@
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
     <h3 data-fr="Connexion <span>Client</span>" data-en="Customer <span>Login</span>">Connexion <span>Client</span></h3>
-    <label data-fr="Nom d’utilisateur" data-en="Username">Nom d’utilisateur</label>
+    <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
     <input type="text" id="loginUser" placeholder="Votre nom">
     <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
     <input type="password" id="loginPass" placeholder="••••••••">
@@ -145,9 +145,10 @@
 <!-- Register Modal -->
 <div class="modal-overlay" id="registerModal">
   <div class="modal-box">
-    <h3 data-fr="Créer un <span>compte</span>" data-en="Create an <span>account</span>">Créer un <span>compte</span></h3>
+    <h3 data-fr="Créer votre <span>compte</span>" data-en="Create your <span>account</span>">Créer votre <span>compte</span></h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem;" data-fr="Rejoignez le cercle privé de Stephan Eicher." data-en="Join Stephan Eicher's private circle.">Rejoignez le cercle privé de Stephan Eicher.</p>
     <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
-    <input type="text" id="regName" placeholder="Ex: Susanne">
+    <input type="text" id="regName" placeholder="Votre nom complet">
     <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
     <input type="password" id="regPass" placeholder="••••••••">
     <div class="modal-actions">
@@ -167,7 +168,7 @@
 
   <div class="buffer-screen" id="langSwitchScreen">
     <div class="buffer-ring"></div>
-    <div class="buffer-text" id="langSwitchText" style="font-size: 1.2rem; margin-top: 1rem;">Switching language...</div>
+    <div class="buffer-text" id="langSwitchText" style="font-size: 1.4rem; margin-top: 1.5rem; letter-spacing: 0.05em; color: var(--gold-soft); font-weight: 300;">Switching to English...</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="langSwitchFill"></div></div>
   </div>
 
