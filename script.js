@@ -1,7 +1,8 @@
 /* ============================================================
-   SHARED BOOKING STORAGE (localStorage)
+   SHARED BOOKING STORAGE & USER REGISTRY
    ============================================================ */
 const STORAGE_KEY = 'stephan_eicher_bookings';
+const USER_KEY = 'stephan_eicher_current_user';
 const ADMIN_SESSION_KEY = 'se_admin_logged_in';
 
 const DEFAULT_BOOKINGS = [
@@ -31,6 +32,10 @@ function nextBookingId() {
   return list.length ? Math.max(...list.map(b => b.id)) + 1 : 1;
 }
 
+function getCurrentUser() {
+  return localStorage.getItem(USER_KEY) || 'Client';
+}
+
 /* ============================================================
    DETECT PAGE
    ============================================================ */
@@ -43,15 +48,13 @@ let currentLang = 'fr';
 let isSwitchingLang = false;
 
 function toggleLanguage() {
-  if (isSwitchingLang) return; // Prevent double clicks
+  if (isSwitchingLang) return;
   
-  // If not on index, just swap immediately
   if (isAdminPage) {
     performLanguageSwap();
     return;
   }
 
-  // Show the language switch buffer
   isSwitchingLang = true;
   const overlay = document.getElementById('dashboardOverlay');
   const langScreen = document.getElementById('langSwitchScreen');
@@ -62,7 +65,6 @@ function toggleLanguage() {
   const fill = document.getElementById('langSwitchFill');
 
   const nextLang = currentLang === 'fr' ? 'en' : 'fr';
-  
   langSwitchText.textContent = nextLang === 'en' ? 'Switching to English...' : 'Passage en Français...';
   
   overlay.classList.add('active');
@@ -84,13 +86,12 @@ function toggleLanguage() {
     langScreen.classList.remove('active');
     isSwitchingLang = false;
     
-    // Close overlay if not logged in, or reopen panel if logged in
     if (sessionStorage.getItem('client_logged_in') === 'true') {
       dashboardPanel.classList.add('active');
     } else {
       overlay.classList.remove('active');
     }
-  }, 5000); // 5 Seconds
+  }, 5000);
 }
 
 function performLanguageSwap(forcedLang = null) {
@@ -112,24 +113,49 @@ function performLanguageSwap(forcedLang = null) {
    MODAL UTILS
    ============================================================ */
 function openLogin() { document.getElementById('loginModal')?.classList.add('active'); }
+function openRegister() { document.getElementById('registerModal')?.classList.add('active'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('active'); }
 function openBookingForm() { document.getElementById('bookingModal')?.classList.add('active'); }
 
 /* ============================================================
-   CUSTOMER LOGIN + BUFFER + DASHBOARD
+   CUSTOMER REGISTER & LOGIN
    ============================================================ */
+function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const pass = document.getElementById('regPass').value.trim();
+  
+  if (!name || !pass) {
+    alert(currentLang === 'fr' ? 'Veuillez remplir tous les champs.' : 'Please fill in all fields.');
+    return;
+  }
+
+  // Save user name to localStorage
+  localStorage.setItem(USER_KEY, name);
+  closeModal('registerModal');
+  
+  // Automatically log them in
+  sessionStorage.setItem('client_logged_in', 'true');
+  startCustomerBuffer(name); 
+}
+
 function handleLogin() {
   const user = document.getElementById('loginUser').value.trim();
   const pass = document.getElementById('loginPass').value.trim();
-  if (user === 'client' && pass === 'client123') {
+  
+  if (user && pass) {
+    // For demo, any password works, but we save the username they typed
+    localStorage.setItem(USER_KEY, user);
     sessionStorage.setItem('client_logged_in', 'true');
     closeModal('loginModal');
     startCustomerBuffer(user); 
   } else {
-    alert('Invalid credentials. Use client / client123');
+    alert(currentLang === 'fr' ? 'Veuillez entrer un nom et mot de passe.' : 'Please enter a name and password.');
   }
 }
 
+/* ============================================================
+   BUFFERS & DASHBOARD
+   ============================================================ */
 let bufferTimeout = null;
 function startCustomerBuffer(username) {
   const overlay = document.getElementById('dashboardOverlay');
@@ -149,7 +175,6 @@ function startCustomerBuffer(username) {
 
   const displayName = username.charAt(0).toUpperCase() + username.slice(1);
   
-  // Neat Welcome Message (No Fluxbank Logo)
   bufferText.innerHTML = currentLang === 'fr' 
     ? `Bienvenue, <strong style="color:var(--gold); font-size:2.8rem;">${displayName}</strong>` 
     : `Welcome, <strong style="color:var(--gold); font-size:2.8rem;">${displayName}</strong>`;
@@ -171,9 +196,6 @@ function startCustomerBuffer(username) {
   }, 9000);
 }
 
-/* ============================================================
-   LOGOUT SCREEN (Goodbye)
-   ============================================================ */
 function triggerLogout() {
   const overlay = document.getElementById('dashboardOverlay');
   const bufferScreen = document.getElementById('bufferScreen');
@@ -181,15 +203,14 @@ function triggerLogout() {
   const dashboardPanel = document.getElementById('dashboardPanel');
   const logoutScreen = document.getElementById('logoutScreen');
   const logoutText = document.getElementById('logoutText');
+  const user = getCurrentUser();
 
   if (!overlay) return;
   
-  // Format Welcome Text for Logout
   logoutText.innerHTML = currentLang === 'fr' 
-    ? `Au revoir, <strong style="color:var(--gold);">Client</strong>` 
-    : `Goodbye, <strong style="color:var(--gold);">Client</strong>`;
+    ? `Au revoir, <strong style="color:var(--gold);">${user}</strong>` 
+    : `Goodbye, <strong style="color:var(--gold);">${user}</strong>`;
 
-  // Show Logout Screen
   dashboardPanel.classList.remove('active');
   bufferScreen.classList.remove('active');
   langScreen.classList.remove('active');
@@ -199,14 +220,16 @@ function triggerLogout() {
     logoutScreen.classList.remove('active');
     overlay.classList.remove('active');
     sessionStorage.removeItem('client_logged_in');
-  }, 3000); // 3 Seconds goodbye message
+  }, 3000);
 }
 
 function renderCustomerDashboard() {
   if (!document.getElementById('dashboardPanel')) return;
 
+  const user = getCurrentUser();
   document.getElementById('dashWelcome').textContent = currentLang === 'fr' ? 'Bienvenue' : 'Welcome back';
-  document.getElementById('dashUserName').textContent = currentLang === 'fr' ? 'Bonjour, Client' : 'Hello, Client';
+  document.getElementById('dashUserName').textContent = currentLang === 'fr' ? `Bonjour, ${user}` : `Hello, ${user}`;
+  document.getElementById('dashUserTag').textContent = user;
 
   const bookings = loadBookings();
   const ticketView = document.getElementById('customerTicketView');
@@ -281,8 +304,9 @@ function submitBooking() {
     alert(currentLang === 'fr' ? 'Veuillez remplir la date et le lieu.' : 'Please fill in the date and venue.');
     return;
   }
+  const user = getCurrentUser();
   const bookings = loadBookings();
-  bookings.push({ id: nextBookingId(), client: 'Client', date: dateVal, venue: venueVal, status: 'pending' });
+  bookings.push({ id: nextBookingId(), client: user, date: dateVal, venue: venueVal, status: 'pending' });
   saveBookings(bookings);
   closeModal('bookingModal');
   document.getElementById('bookingDate').value = '';
@@ -469,7 +493,5 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.modal-overlay').forEach(o => {
       o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('active'); });
     });
-    const lp = document.getElementById('loginPass');
-    if (lp) lp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
   }
 });
