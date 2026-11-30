@@ -143,15 +143,30 @@
   </div>
 </div>
 
-<!-- Customer Dashboard -->
+<!-- Customer Dashboard & Buffers -->
 <div class="dashboard-overlay" id="dashboardOverlay">
+  
+  <!-- 1. Login Buffer (Neat, no logo) -->
   <div class="buffer-screen" id="bufferScreen">
-    <div class="flux-logo">FLUX<span>BANK</span></div>
-    <div class="buffer-ring"></div>
-    <div class="buffer-text" id="bufferText">Préparation de votre espace client...</div>
-    <div class="buffer-bar"><div class="fill" id="bufferFill"></div></div>
+    <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">Welcome, Client</div>
+    <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="bufferFill"></div></div>
   </div>
 
+  <!-- 2. Language Switch Buffer (With Circle) -->
+  <div class="buffer-screen" id="langSwitchScreen">
+    <div class="buffer-ring"></div>
+    <div class="buffer-text" id="langSwitchText" style="font-size: 1.2rem; margin-top: 1rem;">Switching language...</div>
+    <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="langSwitchFill"></div></div>
+  </div>
+
+  <!-- 3. Logout Screen (Waving Hand) -->
+  <div class="buffer-screen" id="logoutScreen">
+    <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
+    <div class="buffer-text" id="logoutText" style="font-size: 1.8rem; color: var(--flux-blue); font-weight: 600;">Goodbye, Client</div>
+    <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for banking with Flux Bank.<br>You are being signed out...</div>
+  </div>
+
+  <!-- 4. Actual Dashboard Panel -->
   <div class="dashboard-panel" id="dashboardPanel">
     <div class="dash-header">
       <div>
@@ -160,7 +175,7 @@
       </div>
       <div style="display:flex; gap:0.8rem; align-items:center;">
         <span class="flux-tag">Client</span>
-        <button class="dash-close" onclick="closeDashboard()">✕</button>
+        <button class="dash-close" onclick="triggerLogout()">✕</button>
       </div>
     </div>
     <div class="dash-body">
@@ -181,7 +196,7 @@
     </div>
     <div class="dash-footer">
       <span data-fr="Propulsé par Flux Bank" data-en="Powered by Flux Bank">Propulsé par Flux Bank</span>
-      <a href="#" onclick="closeDashboard()" data-fr="Se déconnecter" data-en="Log out">Se déconnecter</a>
+      <a href="#" onclick="triggerLogout()" data-fr="Se déconnecter" data-en="Log out">Se déconnecter</a>
     </div>
   </div>
 </div>
