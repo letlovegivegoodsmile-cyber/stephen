@@ -25,8 +25,8 @@
     <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
   </ul>
   <div class="nav-auth">
+    <button onclick="openRegister()" id="registerBtn" data-fr="S'inscrire" data-en="Register">S'inscrire</button>
     <button onclick="openLogin()" id="loginBtn">Connexion</button>
-    <a href="admin.html" class="btn primary">Admin</a>
   </div>
 </nav>
 
@@ -127,46 +127,56 @@
 </footer>
 
 <!-- ========== MODALS ========== -->
+<!-- Login Modal -->
 <div class="modal-overlay" id="loginModal">
   <div class="modal-box">
     <h3 data-fr="Connexion <span>Client</span>" data-en="Customer <span>Login</span>">Connexion <span>Client</span></h3>
-    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.5rem;" data-fr="Connectez-vous pour accéder à votre tableau de bord et gérer vos réservations." data-en="Log in to access your dashboard and manage your bookings.">Connectez-vous pour accéder à votre tableau de bord et gérer vos réservations.</p>
     <label data-fr="Nom d’utilisateur" data-en="Username">Nom d’utilisateur</label>
-    <input type="text" id="loginUser" placeholder="client" value="client">
+    <input type="text" id="loginUser" placeholder="Votre nom">
     <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
-    <input type="password" id="loginPass" placeholder="••••••••" value="client123">
+    <input type="password" id="loginPass" placeholder="••••••••">
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('loginModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
       <button class="btn-primary" onclick="handleLogin()" data-fr="Se connecter" data-en="Log in">Se connecter</button>
     </div>
-    <p class="modal-hint" data-fr="Démo : <code>client</code> / <code>client123</code>" data-en="Demo: <code>client</code> / <code>client123</code>">Démo : <code>client</code> / <code>client123</code></p>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-box">
+    <h3 data-fr="Créer un <span>compte</span>" data-en="Create an <span>account</span>">Créer un <span>compte</span></h3>
+    <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
+    <input type="text" id="regName" placeholder="Ex: Susanne">
+    <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
+    <input type="password" id="regPass" placeholder="••••••••">
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('registerModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
+      <button class="btn-primary" onclick="handleRegister()" data-fr="S'inscrire" data-en="Register">S'inscrire</button>
+    </div>
   </div>
 </div>
 
 <!-- Customer Dashboard & Buffers -->
 <div class="dashboard-overlay" id="dashboardOverlay">
   
-  <!-- 1. Login Buffer (Neat, no logo) -->
   <div class="buffer-screen" id="bufferScreen">
     <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">Welcome, Client</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="bufferFill"></div></div>
   </div>
 
-  <!-- 2. Language Switch Buffer (With Circle) -->
   <div class="buffer-screen" id="langSwitchScreen">
     <div class="buffer-ring"></div>
     <div class="buffer-text" id="langSwitchText" style="font-size: 1.2rem; margin-top: 1rem;">Switching language...</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="langSwitchFill"></div></div>
   </div>
 
-  <!-- 3. Logout Screen (Waving Hand) -->
   <div class="buffer-screen" id="logoutScreen">
     <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
     <div class="buffer-text" id="logoutText" style="font-size: 1.8rem; color: var(--flux-blue); font-weight: 600;">Goodbye, Client</div>
     <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for banking with Flux Bank.<br>You are being signed out...</div>
   </div>
 
-  <!-- 4. Actual Dashboard Panel -->
   <div class="dashboard-panel" id="dashboardPanel">
     <div class="dash-header">
       <div>
@@ -174,7 +184,7 @@
         <div style="font-size:0.8rem; color:var(--muted);" id="dashWelcome">Welcome back</div>
       </div>
       <div style="display:flex; gap:0.8rem; align-items:center;">
-        <span class="flux-tag">Client</span>
+        <span class="flux-tag" id="dashUserTag">Client</span>
         <button class="dash-close" onclick="triggerLogout()">✕</button>
       </div>
     </div>
