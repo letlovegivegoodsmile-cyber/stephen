@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stephan Eicher — Management & Biographie</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Flux Bank — Private Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<!-- Language Toggle Bar -->
 <div class="lang-bar">
   <span data-fr="Langue" data-en="Language">Langue</span>
   <div class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
@@ -16,168 +17,156 @@
   </div>
 </div>
 
-<nav>
-  <a href="#" class="logo">STEPHAN EICHER</a>
-  <ul>
-    <li><a href="#bio" data-fr="Biographie" data-en="Biography">Biographie</a></li>
-    <li><a href="#music" data-fr="Musique" data-en="Music Life">Musique</a></li>
-    <li><a href="#tour" data-fr="Tournée" data-en="Tour">Tournée</a></li>
-    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
-  </ul>
-  <div class="nav-auth">
-    <button onclick="openRegister()" id="registerBtn" data-fr="S'inscrire" data-en="Register">S'inscrire</button>
-    <button onclick="openLogin()" id="loginBtn">Connexion</button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-content">
-    <h1>Stephan Eicher</h1>
-    <div class="tag" data-fr="Chansonnier suisse · 1960–" data-en="Swiss Chansonnier · 1960–">Chansonnier suisse · 1960–</div>
-    <p data-fr="Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime. Multilingue, littéraire, toujours en tournée avec la même curiosité inlassable." data-en="A career spanning cold wave, electronic experimentation and intimate acoustic songwriting. Multilingual, literary, and still touring with the same restless curiosity.">Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime. Multilingue, littéraire, toujours en tournée avec la même curiosité inlassable.</p>
-  </div>
-</header>
-
-<section id="bio" class="bio">
-  <h2 data-fr="Biographie" data-en="Biography">Biographie</h2>
-  <p class="lead" data-fr="D’une enfance rebelle près de Berne aux scènes de l’Olympia — une vie façonnée par la musique, les langues et un refus délibéré de se fixer." data-en="From a rebellious childhood near Bern to the stages of the Olympia and beyond — a life shaped by music, languages and a deliberate refusal to settle.">D’une enfance rebelle près de Berne aux scènes de l’Olympia — une vie façonnée par la musique, les langues et un refus délibéré de se fixer.</p>
-
-  <h3 data-fr="Origines & Enfance" data-en="Origins & Childhood">Origines & Enfance</h3>
-  <p data-fr="Stephan Eicher est né le 17 août 1960 à Münchenbuchsee, une petite commune juste à l’extérieur de Berne. Sa mère était alsacienne ; son père, d’origine yéniche (jenisch), travaillait comme réparateur de radio-télévision et jouait du violon jazz pendant son temps libre. La musique était déjà présente dans la maison : la cave était remplie d’instruments, de synthétiseurs artisanaux et de magnétophones. À sept ans, on lui confie un accordéon trop grand pour lui ; il préfère rapidement la guitare." data-en="Stephan Eicher was born on 17 August 1960 in Münchenbuchsee, a small municipality just outside Bern. His mother was Alsatian; his father, of Yeniche (Jenisch) origin, worked as a radio-television repairman and played jazz violin in his spare time. Music was already present in the household: the cellar of the family home was filled with instruments, homemade synthesizers and tape machines. At age seven he was handed an accordion that was too large for him; he quickly preferred the guitar.">Stephan Eicher est né le 17 août 1960 à Münchenbuchsee, une petite commune juste à l’extérieur de Berne. Sa mère était alsacienne ; son père, d’origine yéniche (jenisch), travaillait comme réparateur de radio-télévision et jouait du violon jazz pendant son temps libre. La musique était déjà présente dans la maison : la cave était remplie d’instruments, de synthétiseurs artisanaux et de magnétophones. À sept ans, on lui confie un accordéon trop grand pour lui ; il préfère rapidement la guitare.</p>
-  <p data-fr="C’était un enfant agité et solitaire qui avait du mal à l’école conventionnelle. À onze ans, il entre à l’École d’Humanité de Hasliberg. L’environnement était cosmopolite et plus libre, mais il se sentait toujours déplacé. À la mi-adolescence, il s’enfuit avec son professeur de dessin vers Hambourg avant d’être accepté, à dix-sept ans et sans baccalauréat, à la F+F Schule für Kunst und Design de Zurich — une académie d’art alternative axée sur la forme et la couleur. Il dira plus tard que cette école « lui a sauvé la vie »." data-en="He was a restless, solitary child who struggled in conventional school. At eleven he entered the progressive École d’Humanité boarding school in Hasliberg. The environment was cosmopolitan and freer, but he still felt out of place. In his mid-teens he ran away with his drawing teacher toward Hamburg before being accepted, at seventeen and without a baccalaureate, into the F+F Schule für Kunst und Design in Zurich — an alternative art academy focused on form and colour. He later said the school “saved my life.”">C’était un enfant agité et solitaire qui avait du mal à l’école conventionnelle. À onze ans, il entre à l’École d’Humanité de Hasliberg. L’environnement était cosmopolite et plus libre, mais il se sentait toujours déplacé. À la mi-adolescence, il s’enfuit avec son professeur de dessin vers Hambourg avant d’être accepté, à dix-sept ans et sans baccalauréat, à la F+F Schule für Kunst und Design de Zurich — une académie d’art alternative axée sur la forme et la couleur. Il dira plus tard que cette école « lui a sauvé la vie ».</p>
-
-  <h3 data-fr="Noise Boys & Grauzone" data-en="Noise Boys & Grauzone">Noise Boys & Grauzone</h3>
-  <p data-fr="À Zurich, il commence à faire de la musique électronique. Avec des amis, il forme Noise Boys, enregistrant du matériel synth-punk brut (réédité plus tard sous le nom <em>Spielt Noise Boys</em>). En 1980, il rejoint son jeune frère Martin dans le groupe Grauzone. Leur single de 1981 « Eisbär » devient un succès inattendu en Suisse alémanique et en Allemagne, se vendant à des centaines de milliers d’exemplaires et les établissant comme partie du mouvement Neue Deutsche Welle / cold-wave. Le succès apporte de l’argent mais aussi de la pression ; après la dissolution du groupe, Eicher s’éloigne brièvement avant de s’engager pleinement dans une carrière solo." data-en="In Zurich he began making electronic music. With friends he formed Noise Boys, recording raw synth-punk material (later reissued as <em>Spielt Noise Boys</em>). In 1980 he joined his younger brother Martin in the band Grauzone. Their 1981 single “Eisbär” became an unexpected hit across German-speaking Switzerland and Germany, selling hundreds of thousands of copies and establishing them as part of the Neue Deutsche Welle / cold-wave moment. The success brought money but also pressure; after the band dissolved, Eicher stepped away briefly before committing fully to a solo path.">À Zurich, il commence à faire de la musique électronique. Avec des amis, il forme Noise Boys, enregistrant du matériel synth-punk brut (réédité plus tard sous le nom <em>Spielt Noise Boys</em>). En 1980, il rejoint son jeune frère Martin dans le groupe Grauzone. Leur single de 1981 « Eisbär » devient un succès inattendu en Suisse alémanique et en Allemagne, se vendant à des centaines de milliers d’exemplaires et les établissant comme partie du mouvement Neue Deutsche Welle / cold-wave. Le succès apporte de l’argent mais aussi de la pression ; après la dissolution du groupe, Eicher s’éloigne brièvement avant de s’engager pleinement dans une carrière solo.</p>
-
-  <h3 data-fr="Débuts en solo" data-en="Solo Beginnings">Débuts en solo</h3>
-  <p data-fr="Son premier album solo, <em>Les Chansons Bleues</em> (1983), mélange déjà des textures électroniques avec un intérêt croissant pour la chanson française. Le suivant <em>I Tell This Night</em> (1985) contient le hit « Two People in a Room ». En 1986, il remplit l’Olympia à Paris. L’album <em>Silence</em> de 1987 livre « Combien de temps », une chanson qui élargit son public français. À la fin de la décennie, il travaille régulièrement avec l’écrivain Philippe Djian, une collaboration qui définira une grande partie de son répertoire francophone pour les trente années suivantes." data-en="His first solo album, <em>Les Chansons Bleues</em> (1983), already mixed electronic textures with a growing interest in French song. The follow-up <em>I Tell This Night</em> (1985) contained the hit “Two People in a Room.” In 1986 he sold out the Olympia in Paris. The 1987 album <em>Silence</em> delivered “Combien de temps,” a song that widened his French audience. By the end of the decade he was working regularly with the writer Philippe Djian, a collaboration that would define much of his French-language repertoire for the next thirty years.">Son premier album solo, <em>Les Chansons Bleues</em> (1983), mélange déjà des textures électroniques avec un intérêt croissant pour la chanson française. Le suivant <em>I Tell This Night</em> (1985) contient le hit « Two People in a Room ». En 1986, il remplit l’Olympia à Paris. L’album <em>Silence</em> de 1987 livre « Combien de temps », une chanson qui élargit son public français. À la fin de la décennie, il travaille régulièrement avec l’écrivain Philippe Djian, une collaboration qui définira une grande partie de son répertoire francophone pour les trente années suivantes.</p>
-
-  <h3 data-fr="Engelberg et les années 1990" data-en="Engelberg and the 1990s">Engelberg et les années 1990</h3>
-  <p data-fr="L’album <em>Engelberg</em> de 1991, nommé d’après la station de ski suisse où il a été enregistré, devient son percée commerciale. Des singles comme « Déjeuner en paix », « Hemmige » et « Pas d’ami (comme toi) » poussent les ventes vers deux millions d’exemplaires à travers l’Europe. Les albums suivants <em>Carcassonne</em> (1993), <em>1000 Vies</em> (1996) et <em>Louanges</em> (1999) continuent d’explorer différents univers sonores tout en gardant la collaboration littéraire avec Djian au centre. Il commence aussi à écrire pour le cinéma, contribuant à la bande originale de <em>Monsieur N.</em> d’Antoine de Caunes." data-en="The 1991 album <em>Engelberg</em>, named after the Swiss ski resort where it was recorded, became his commercial breakthrough. Singles such as “Déjeuner en paix,” “Hemmige” and “Pas d’ami (comme toi)” pushed sales toward two million copies across Europe. Subsequent albums <em>Carcassonne</em> (1993), <em>1000 Vies</em> (1996) and <em>Louanges</em> (1999) continued to explore different sonic worlds while keeping the literary collaboration with Djian at the centre. He also began writing for film, contributing the score for Antoine de Caunes’ <em>Monsieur N.</em>">L’album <em>Engelberg</em> de 1991, nommé d’après la station de ski suisse où il a été enregistré, devient son percée commerciale. Des singles comme « Déjeuner en paix », « Hemmige » et « Pas d’ami (comme toi) » poussent les ventes vers deux millions d’exemplaires à travers l’Europe. Les albums suivants <em>Carcassonne</em> (1993), <em>1000 Vies</em> (1996) et <em>Louanges</em> (1999) continuent d’explorer différents univers sonores tout en gardant la collaboration littéraire avec Djian au centre. Il commence aussi à écrire pour le cinéma, contribuant à la bande originale de <em>Monsieur N.</em> d’Antoine de Caunes.</p>
-
-  <h3 data-fr="Carrière ultérieure & Partenariats littéraires" data-en="Later Career & Literary Partnerships">Carrière ultérieure & Partenariats littéraires</h3>
-  <p data-fr="Dans les années 2000 et 2010, Eicher sort <em>Taxi Europa</em>, <em>Eldorado</em> et <em>L’Envolée</em>, et approfondit son partenariat avec l’écrivain suisse Martin Suter. Leur premier <em>Song Book</em> commun paraît en 2017 ; un second volume est prévu pour 2027. Le travail studio plus récent inclut l’acclamé <em>Homeless Songs</em> (2019), <em>Ode</em> (2022) et l’intime et acoustique <em>Poussière d’Or</em> (2025), son dix-huitième album studio. Il continue de se produire à la fois en groupe complet et dans le format plus théâtral « Seul en scène »." data-en="In the 2000s and 2010s Eicher released <em>Taxi Europa</em>, <em>Eldorado</em> and <em>L’Envolée</em>, and deepened his partnership with the Swiss writer Martin Suter. Their first joint <em>Song Book</em> appeared in 2017; a second volume is scheduled for 2027. More recent studio work includes the acclaimed <em>Homeless Songs</em> (2019), <em>Ode</em> (2022) and the intimate, acoustic <em>Poussière d’Or</em> (2025), his eighteenth studio album. He continues to perform both full-band shows and the more theatrical “Seul en scène” format.">Dans les années 2000 et 2010, Eicher sort <em>Taxi Europa</em>, <em>Eldorado</em> et <em>L’Envolée</em>, et approfondit son partenariat avec l’écrivain suisse Martin Suter. Leur premier <em>Song Book</em> commun paraît en 2017 ; un second volume est prévu pour 2027. Le travail studio plus récent inclut l’acclamé <em>Homeless Songs</em> (2019), <em>Ode</em> (2022) et l’intime et acoustique <em>Poussière d’Or</em> (2025), son dix-huitième album studio. Il continue de se produire à la fois en groupe complet et dans le format plus théâtral « Seul en scène ».</p>
-
-  <h3 data-fr="Aujourd’hui" data-en="Today">Aujourd’hui</h3>
-  <p data-fr="Maintenant dans la soixantaine, Eicher décrit le travail comme sa « drogue préférée ». Il maintient une empreinte matérielle délibérément légère — vivant par périodes à l’hôtel, gardant instruments et livres dans un garage près de Montreux — tout en restant très productif. Il chante en français, allemand, suisse allemand, anglais et parfois italien ou romanche, traitant la langue elle-même comme un autre instrument. En 2021, il a reçu le Grand Prix Suisse de Musique." data-en="Now in his mid-sixties, Eicher describes work as his “favourite drug.” He maintains a deliberately light material footprint — living for periods in hotels, keeping instruments and books in a garage near Montreux — while remaining highly productive. He sings in French, German, Swiss German, English and occasionally Italian or Romansh, treating language itself as another instrument. In 2021 he received the Swiss Grand Prix Musik.">Maintenant dans la soixantaine, Eicher décrit le travail comme sa « drogue préférée ». Il maintient une empreinte matérielle délibérément légère — vivant par périodes à l’hôtel, gardant instruments et livres dans un garage près de Montreux — tout en restant très productif. Il chante en français, allemand, suisse allemand, anglais et parfois italien ou romanche, traitant la langue elle-même comme un autre instrument. En 2021, il a reçu le Grand Prix Suisse de Musique.</p>
-</section>
-
-<section id="music" class="music">
-  <h2 data-fr="Vie musicale" data-en="Musical Life">Vie musicale</h2>
-  <p class="lead" data-fr="Une chronologie sélective d’albums, de tournants et de collaborations en cours." data-en="A selective chronology of albums, turning points and ongoing collaborations.">Une chronologie sélective d’albums, de tournants et de collaborations en cours.</p>
-
-  <div class="timeline">
-    <div class="timeline-item"><div class="year">1980–1981</div><strong>Grauzone · Eisbär</strong><span data-fr="Post-punk / cold wave. Le single se vend massivement en Europe germanophone et reste un classique culte." data-en="Post-punk / cold wave. The single sells massively in German-speaking Europe and remains a cult classic.">Post-punk / cold wave. Le single se vend massivement en Europe germanophone et reste un classique culte.</span></div>
-    <div class="timeline-item"><div class="year">1983</div><strong>Les Chansons Bleues</strong><span data-fr="Premier album solo. Textures électroniques rencontrent un intérêt naissant pour la chanson française." data-en="First solo album. Electronic textures meet an emerging interest in French chanson.">Premier album solo. Textures électroniques rencontrent un intérêt naissant pour la chanson française.</span></div>
-    <div class="timeline-item"><div class="year">1985</div><strong>I Tell This Night</strong><span data-fr="Contient « Two People in a Room ». Première visibilité française majeure ; l’Olympia affiche complet." data-en="Contains “Two People in a Room.” First major French visibility; Olympia sell-out follows.">Contient « Two People in a Room ». Première visibilité française majeure ; l’Olympia affiche complet.</span></div>
-    <div class="timeline-item"><div class="year">1987</div><strong>Silence</strong><span data-fr="« Combien de temps » devient une chanson signature. La collaboration avec Philippe Djian commence sérieusement." data-en="“Combien de temps” becomes a signature song. Collaboration with Philippe Djian begins in earnest.">« Combien de temps » devient une chanson signature. La collaboration avec Philippe Djian commence sérieusement.</span></div>
-    <div class="timeline-item"><div class="year">1991</div><strong>Engelberg</strong><span data-fr="Apogée commerciale. Près de deux millions d’exemplaires. « Déjeuner en paix », « Hemmige », « Pas d’ami (comme toi) »." data-en="Commercial peak. Nearly two million copies. “Déjeuner en paix,” “Hemmige,” “Pas d’ami (comme toi).”">Apogée commerciale. Près de deux millions d’exemplaires. « Déjeuner en paix », « Hemmige », « Pas d’ami (comme toi) ».</span></div>
-    <div class="timeline-item"><div class="year">1993–1999</div><strong>Carcassonne · 1000 Vies · Louanges</strong><span data-fr="Exploration continue de la forme, de la chanson intime aux arrangements plus amples. Bande originale pour <em>Monsieur N.</em>" data-en="Continued exploration of form, from intimate song to larger arrangements. Film score for <em>Monsieur N.</em>">Exploration continue de la forme, de la chanson intime aux arrangements plus amples. Bande originale pour <em>Monsieur N.</em></span></div>
-    <div class="timeline-item"><div class="year">2003–2012</div><strong>Taxi Europa · Eldorado · L’Envolée</strong><span data-fr="Tournées européennes continues et partenariat approfondi avec Martin Suter." data-en="Further European touring and the deepening partnership with Martin Suter.">Tournées européennes continues et partenariat approfondi avec Martin Suter.</span></div>
-    <div class="timeline-item"><div class="year">2017</div><strong>Song Book (avec Martin Suter)</strong><span data-fr="Premier projet livre-album commun. Concerts à guichets fermés en Suisse." data-en="First joint book-and-album project. Sold-out concerts in Switzerland.">Premier projet livre-album commun. Concerts à guichets fermés en Suisse.</span></div>
-    <div class="timeline-item"><div class="year">2019</div><strong>Homeless Songs</strong><span data-fr="Retour salué par la critique à un territoire plus personnel et acoustique." data-en="Critically praised return to more personal, acoustic territory.">Retour salué par la critique à un territoire plus personnel et acoustique.</span></div>
-    <div class="timeline-item"><div class="year">2022</div><strong>Ode</strong><span data-fr="Poursuite de l’acoustique ; inclut le titre « Le Plus Léger Au Monde »." data-en="Continued acoustic focus; includes the track “Le Plus Léger Au Monde.”">Poursuite de l’acoustique ; inclut le titre « Le Plus Léger Au Monde ».</span></div>
-    <div class="timeline-item"><div class="year">2025</div><strong>Poussière d’Or</strong><span data-fr="Dix-huitième album studio. Écrit principalement avec Philippe Djian (un titre avec Martin Suter). Produit par Martin Gallop. Intime, lumineux, délibérément libre d’intelligence artificielle." data-en="Eighteenth studio album. Written primarily with Philippe Djian (one track with Martin Suter). Produced by Martin Gallop. Intimate, luminous, deliberately free of artificial intelligence.">Dix-huitième album studio. Écrit principalement avec Philippe Djian (un titre avec Martin Suter). Produit par Martin Gallop. Intime, lumineux, délibérément libre d’intelligence artificielle.</span></div>
-  </div>
-
-  <h3 style="margin-top:3.5rem;" data-fr="Albums studio sélectionnés" data-en="Selected Studio Albums">Albums studio sélectionnés</h3>
-  <div class="album-grid">
-    <div class="album-card"><div class="year">1983</div><h4>Les Chansons Bleues</h4><p data-fr="Déclaration solo inaugurale." data-en="Debut solo statement.">Déclaration solo inaugurale.</p></div>
-    <div class="album-card"><div class="year">1985</div><h4>I Tell This Night</h4><p data-fr="« Two People in a Room »." data-en="“Two People in a Room.”">« Two People in a Room ».</p></div>
-    <div class="album-card"><div class="year">1987</div><h4>Silence</h4><p data-fr="« Combien de temps »." data-en="“Combien de temps.”">« Combien de temps ».</p></div>
-    <div class="album-card"><div class="year">1989</div><h4>My Place</h4><p data-fr="Première collaboration avec Djian." data-en="Early Djian collaboration.">Première collaboration avec Djian.</p></div>
-    <div class="album-card"><div class="year">1991</div><h4>Engelberg</h4><p data-fr="Percée commerciale majeure." data-en="Major commercial breakthrough.">Percée commerciale majeure.</p></div>
-    <div class="album-card"><div class="year">1993</div><h4>Carcassonne</h4><p data-fr="Nommé d’après la ville française." data-en="Named for the French city.">Nommé d’après la ville française.</p></div>
-    <div class="album-card"><div class="year">1996</div><h4>1000 Vies</h4><p data-fr="Éléments symphoniques et chanson." data-en="Symphonic and chanson elements.">Éléments symphoniques et chanson.</p></div>
-    <div class="album-card"><div class="year">1999</div><h4>Louanges</h4><p data-fr="Enregistré à Engelberg." data-en="Recorded in Engelberg.">Enregistré à Engelberg.</p></div>
-    <div class="album-card"><div class="year">2003</div><h4>Taxi Europa</h4><p data-fr="Chansons de route européennes." data-en="European road songs.">Chansons de route européennes.</p></div>
-    <div class="album-card"><div class="year">2007</div><h4>Eldorado</h4><p data-fr="Inclut le texte de Suter « Weiss nid was es isch »." data-en="Includes Suter lyric “Weiss nid was es isch.”">Inclut le texte de Suter « Weiss nid was es isch ».</p></div>
-    <div class="album-card"><div class="year">2012</div><h4>L’Envolée</h4><p data-fr="Affinement de la période tardive." data-en="Later-period refinement.">Affinement de la période tardive.</p></div>
-    <div class="album-card"><div class="year">2017</div><h4>Song Book</h4><p data-fr="Avec Martin Suter." data-en="With Martin Suter.">Avec Martin Suter.</p></div>
-    <div class="album-card"><div class="year">2019</div><h4>Homeless Songs</h4><p data-fr="Œuvre tardive très estimée." data-en="Highly regarded late work.">Œuvre tardive très estimée.</p></div>
-    <div class="album-card"><div class="year">2022</div><h4>Ode</h4><p data-fr="Poursuite acoustique." data-en="Acoustic continuation.">Poursuite acoustique.</p></div>
-    <div class="album-card"><div class="year">2025</div><h4>Poussière d’Or</h4><p data-fr="Album actuel. En tournée." data-en="Current album. On tour.">Album actuel. En tournée.</p></div>
-  </div>
-</section>
-
-<section id="tour" class="tour-section">
-  <h2 data-fr="Actuel & À venir" data-en="Current & Upcoming">Actuel & À venir</h2>
-  <p class="lead" style="color:var(--muted);" data-fr="Tournée Poussière d’Or (France) et Song Book Vol. 2 avec Martin Suter (Suisse 2027)." data-en="Poussière d’Or Tour (France) and Song Book Vol. 2 with Martin Suter (Switzerland 2027).">Tournée Poussière d’Or (France) et Song Book Vol. 2 avec Martin Suter (Suisse 2027).</p>
-
-  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin:2rem 0 1rem; color:var(--gold-soft);">Poussière d’Or Tour</h3>
-  <div id="tourDatesFR"></div>
-
-  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin:3rem 0 1rem; color:var(--gold-soft);">Song Book Vol. 2 · with Martin Suter</h3>
-  <div id="songbookDates"></div>
-</section>
-
-<section id="contact">
-  <h2 data-fr="Management & Réservation" data-en="Management & Booking">Management & Réservation</h2>
-  <p data-fr="Ceci est un site d’information indépendant. Pour les demandes officielles de réservation, de presse et de management, veuillez utiliser les canaux officiels de l’artiste." data-en="This is an independent informational site. For official booking, press and management inquiries please use the artist’s official channels.">Ceci est un site d’information indépendant. Pour les demandes officielles de réservation, de presse et de management, veuillez utiliser les canaux officiels de l’artiste.</p>
-  <div class="contact-box">
-    <p><strong>Site officiel</strong><br><a href="https://www.stephan-eicher.com" style="color:var(--gold);">stephan-eicher.com</a></p>
-    <p style="margin-top:1.2rem;"><strong>Billetterie</strong><br>Ticketcorner (Suisse) · Fnac Spectacles & salles locales (France)</p>
-    <p style="margin-top:1.2rem; color:var(--muted); font-size:0.95rem;" data-fr="Toutes les informations de tournée sont à jour en novembre 2026 et susceptibles de changer." data-en="All tour information current as of November 2026 and subject to change.">Toutes les informations de tournée sont à jour en novembre 2026 et susceptibles de changer.</p>
-  </div>
-</section>
-
-<footer>
-  <p>Stephan Eicher · <span data-fr="Biographie & aperçu de tournée" data-en="Artist biography & tour overview">Biographie & aperçu de tournée</span></p>
-  <p style="margin-top:0.6rem;"><span data-fr="Référence non officielle de style management" data-en="Unofficial management-style reference">Référence non officielle de style management</span> · <a href="https://www.stephan-eicher.com">Site officiel</a></p>
-</footer>
-
-<!-- ========== MODALS ========== -->
-<!-- Login Modal -->
-<div class="modal-overlay" id="loginModal">
-  <div class="modal-box">
-    <h3 data-fr="Connexion <span>Client</span>" data-en="Customer <span>Login</span>">Connexion <span>Client</span></h3>
-    <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
-    <input type="text" id="loginUser" placeholder="Votre nom">
-    <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
-    <input type="password" id="loginPass" placeholder="••••••••">
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('loginModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
-      <button class="btn-primary" onclick="handleLogin()" data-fr="Se connecter" data-en="Log in">Se connecter</button>
+<!-- ==========================================
+     LOGIN SCREEN (Hides after successful login)
+     ========================================== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <h1 class="login-logo">FLUX<span>BANK</span></h1>
+    <p class="login-sub">Welcome back to your private dashboard.</p>
+    
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="loginName" placeholder="e.g. John Doe">
     </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    
+    <button class="login-btn" onclick="handleLogin()">Sign In</button>
+    <p class="login-hint">Demo: Use any name / any password</p>
   </div>
 </div>
 
-<!-- Register Modal -->
-<div class="modal-overlay" id="registerModal">
-  <div class="modal-box">
-    <h3 data-fr="Créer votre <span>compte</span>" data-en="Create your <span>account</span>">Créer votre <span>compte</span></h3>
-    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem;" data-fr="Rejoignez le cercle privé de Stephan Eicher." data-en="Join Stephan Eicher's private circle.">Rejoignez le cercle privé de Stephan Eicher.</p>
-    <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
-    <input type="text" id="regName" placeholder="Votre nom complet">
-    <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
-    <input type="password" id="regPass" placeholder="••••••••">
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('registerModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
-      <button class="btn-primary" onclick="handleRegister()" data-fr="S'inscrire" data-en="Register">S'inscrire</button>
+<!-- ==========================================
+     MAIN APP (Hidden until login)
+     ========================================== -->
+<div class="app-container" id="appContainer" style="display:none;">
+  
+  <!-- TOP BAR -->
+  <header class="app-header">
+    <div class="user-avatar" id="userAvatar">C</div>
+    <div class="header-actions">
+      <button class="icon-btn"><span class="badge">4%</span><i class="icon-lock">🔒</i></button>
+      <button class="icon-btn"><i class="icon-chart">📊</i></button>
+      <button class="icon-btn"><i class="icon-search">🔍</i></button>
+    </div>
+  </header>
+
+  <!-- MAIN BALANCE CARD -->
+  <div class="main-card">
+    <div class="balance-row">
+      <div class="balance-amount">875,820<span class="currency">€</span></div>
+      <div class="currency-select">EUR <span class="caret">▼</span></div>
+    </div>
+    <div class="iban-row">
+      🏦 FR76 1774 ... 6312 1784 387
+    </div>
+    <div class="card-actions">
+      <button class="btn-black"><i class="icon-up">⬆</i> Add Money</button>
+      <button class="btn-white"><i class="icon-send">➤</i> Transfer</button>
     </div>
   </div>
+
+  <!-- STREAK WIDGET -->
+  <div class="streak-widget">
+    <div class="streak-badge">6 days</div>
+    <div class="streak-title">Reach a 7 days streak <span>›</span></div>
+    <div class="streak-days">
+      <div class="day"><span>Sun</span><div class="dot red"></div></div>
+      <div class="day"><span>Mon</span><div class="dot green"></div></div>
+      <div class="day"><span>Tue</span><div class="dot green"></div></div>
+      <div class="day"><span>Wed</span><div class="dot green"></div></div>
+      <div class="day"><span>Thu</span><div class="dot green"></div></div>
+      <div class="day"><span>Fri</span><div class="dot green"></div></div>
+      <div class="day"><span>Sat</span><div class="dot green"></div></div>
+      <div class="day"><span>Sun</span><div class="dot outline"></div></div>
+    </div>
+  </div>
+
+  <!-- TRANSACTIONS LIST -->
+  <div class="transactions">
+    <div class="date-header">01 Aug 2026</div>
+    
+    <div class="transaction-item">
+      <div class="t-icon dia">Dia</div>
+      <div class="t-details">
+        <div class="t-name">Dia</div>
+        <div class="t-time">4:19 PM · Pending</div>
+      </div>
+      <div class="t-amount">27,80 €</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="t-icon taxi">🚕</div>
+      <div class="t-details">
+        <div class="t-name">Lic Taxi 716</div>
+        <div class="t-time">3:22 PM · Pending</div>
+      </div>
+      <div class="t-amount">16,80 €</div>
+    </div>
+
+    <div class="date-header">31 Jul 2026</div>
+    
+    <div class="transaction-item">
+      <div class="t-icon coviran">C</div>
+      <div class="t-details">
+        <div class="t-name">Coviran</div>
+        <div class="t-time">11:00 AM · Completed</div>
+      </div>
+      <div class="t-amount">4,73 €</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <div class="nav-icon home"></div>
+      <span>Home</span>
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon crypto"></div>
+      <span>Crypto</span>
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon cards"></div>
+      <span>Cards</span>
+    </a>
+    <a href="#" class="nav-item">
+      <div class="nav-icon vaults"></div>
+      <span>Vaults</span>
+    </a>
+  </nav>
+
 </div>
 
-<!-- Customer Dashboard & Buffers -->
+<!-- ==========================================
+     BUFFERS & DASHBOARD (From your old code)
+     ========================================== -->
 <div class="dashboard-overlay" id="dashboardOverlay">
   
+  <!-- Welcome Buffer (9 seconds) -->
   <div class="buffer-screen" id="bufferScreen">
     <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">Welcome, Client</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="bufferFill"></div></div>
   </div>
 
+  <!-- Language Switch Buffer (5 seconds) -->
   <div class="buffer-screen" id="langSwitchScreen">
     <div class="buffer-ring"></div>
     <div class="buffer-text" id="langSwitchText" style="font-size: 1.4rem; margin-top: 1.5rem; letter-spacing: 0.05em; color: var(--gold-soft); font-weight: 300;">Switching to English...</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="langSwitchFill"></div></div>
   </div>
 
+  <!-- Logout Screen -->
   <div class="buffer-screen" id="logoutScreen">
     <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
     <div class="buffer-text" id="logoutText" style="font-size: 1.8rem; color: var(--flux-blue); font-weight: 600;">Goodbye, Client</div>
     <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for banking with Flux Bank.<br>You are being signed out...</div>
   </div>
 
+  <!-- The actual dashboard panel -->
   <div class="dashboard-panel" id="dashboardPanel">
     <div class="dash-header">
       <div>
