@@ -3,7 +3,6 @@
    ============================================================ */
 const STORAGE_KEY = 'stephan_eicher_bookings';
 const USER_KEY = 'stephan_eicher_current_user';
-const ADMIN_SESSION_KEY = 'se_admin_logged_in';
 
 const DEFAULT_BOOKINGS = [
   { id: 1, client: 'Client', date: '2026-12-15', venue: 'Olympia, Paris', status: 'confirmed' },
@@ -37,9 +36,27 @@ function getCurrentUser() {
 }
 
 /* ============================================================
-   DETECT PAGE
+   LOGIN LOGIC (From Bank UI)
    ============================================================ */
-const isAdminPage = document.body.classList.contains('admin-page');
+function handleLogin() {
+  const name = document.getElementById('loginName').value.trim() || 'Client';
+  const pass = document.getElementById('loginPass').value.trim();
+
+  // For demo, any password works
+  if (pass) {
+    // Save user to local storage
+    localStorage.setItem(USER_KEY, name);
+    
+    // Hide Login, Show App
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'block';
+    
+    // Update Avatar Initial
+    document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+  } else {
+    alert('Please enter a password to continue.');
+  }
+}
 
 /* ============================================================
    LANGUAGE TOGGLE (5 seconds circle swap)
@@ -50,11 +67,6 @@ let isSwitchingLang = false;
 function toggleLanguage() {
   if (isSwitchingLang) return;
   
-  if (isAdminPage) {
-    performLanguageSwap();
-    return;
-  }
-
   isSwitchingLang = true;
   const overlay = document.getElementById('dashboardOverlay');
   const langScreen = document.getElementById('langSwitchScreen');
@@ -86,10 +98,11 @@ function toggleLanguage() {
     langScreen.classList.remove('active');
     isSwitchingLang = false;
     
-    if (sessionStorage.getItem('client_logged_in') === 'true') {
-      dashboardPanel.classList.add('active');
+    if (document.getElementById('appContainer').style.display === 'block') {
+       // Just close the overlay if they are in the banking app
+       overlay.classList.remove('active');
     } else {
-      overlay.classList.remove('active');
+       overlay.classList.remove('active');
     }
   }, 5000);
 }
@@ -106,58 +119,18 @@ function performLanguageSwap(forcedLang = null) {
   if (btn) btn.textContent = currentLang === 'fr' ? 'Connexion' : 'Log in';
   
   if (document.getElementById('dashboardPanel')?.classList.contains('active')) renderCustomerDashboard();
-  renderTourDates();
 }
 
 /* ============================================================
    MODAL UTILS
    ============================================================ */
-function openLogin() { document.getElementById('loginModal')?.classList.add('active'); }
-function openRegister() { document.getElementById('registerModal')?.classList.add('active'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('active'); }
 function openBookingForm() { document.getElementById('bookingModal')?.classList.add('active'); }
 
 /* ============================================================
-   CUSTOMER REGISTER & LOGIN
+   BUFFERS & DASHBOARD (Your Custom View)
    ============================================================ */
-function handleRegister() {
-  const name = document.getElementById('regName').value.trim();
-  const pass = document.getElementById('regPass').value.trim();
-  
-  if (!name || !pass) {
-    alert(currentLang === 'fr' ? 'Veuillez remplir tous les champs.' : 'Please fill in all fields.');
-    return;
-  }
-
-  // Save user name to localStorage
-  localStorage.setItem(USER_KEY, name);
-  closeModal('registerModal');
-  
-  // Automatically log them in
-  sessionStorage.setItem('client_logged_in', 'true');
-  startCustomerBuffer(name); 
-}
-
-function handleLogin() {
-  const user = document.getElementById('loginUser').value.trim();
-  const pass = document.getElementById('loginPass').value.trim();
-  
-  if (user && pass) {
-    // For demo, any password works, but we save the username they typed
-    localStorage.setItem(USER_KEY, user);
-    sessionStorage.setItem('client_logged_in', 'true');
-    closeModal('loginModal');
-    startCustomerBuffer(user); 
-  } else {
-    alert(currentLang === 'fr' ? 'Veuillez entrer un nom et mot de passe.' : 'Please enter a name and password.');
-  }
-}
-
-/* ============================================================
-   BUFFERS & DASHBOARD
-   ============================================================ */
-let bufferTimeout = null;
-function startCustomerBuffer(username) {
+function openCustomDashboard() {
   const overlay = document.getElementById('dashboardOverlay');
   const bufferScreen = document.getElementById('bufferScreen');
   const langScreen = document.getElementById('langSwitchScreen');
@@ -173,7 +146,8 @@ function startCustomerBuffer(username) {
   dashboardPanel.classList.remove('active');
   logoutScreen.classList.remove('active');
 
-  const displayName = username.charAt(0).toUpperCase() + username.slice(1);
+  const user = getCurrentUser();
+  const displayName = user.charAt(0).toUpperCase() + user.slice(1);
   
   bufferText.innerHTML = currentLang === 'fr' 
     ? `Bienvenue, <strong style="color:var(--gold); font-size:2.8rem;">${displayName}</strong>` 
@@ -187,9 +161,7 @@ function startCustomerBuffer(username) {
     fillEl.style.width = '100%';
   }, 50);
 
-  if (bufferTimeout) clearTimeout(bufferTimeout);
-  
-  bufferTimeout = setTimeout(() => {
+  setTimeout(() => {
     bufferScreen.classList.remove('active');
     dashboardPanel.classList.add('active');
     renderCustomerDashboard();
@@ -219,7 +191,7 @@ function triggerLogout() {
   setTimeout(() => {
     logoutScreen.classList.remove('active');
     overlay.classList.remove('active');
-    sessionStorage.removeItem('client_logged_in');
+    // Return to the bank UI
   }, 3000);
 }
 
@@ -315,183 +287,17 @@ function submitBooking() {
 }
 
 /* ============================================================
-   TOUR DATES
-   ============================================================ */
-const tourDates = [
-  { date: '2026-12-15', venue: 'Olympia', city: 'Paris', status: 'sold' },
-  { date: '2027-01-20', venue: 'Le Liberchies', city: 'Bruxelles', status: 'ok' },
-  { date: '2027-02-10', venue: 'Zénith', city: 'Lille', status: 'ok' },
-  { date: '2027-03-05', venue: 'Halle Tony Garnier', city: 'Lyon', status: 'prem' },
-  { date: '2027-03-28', venue: 'Le Dôme', city: 'Marseille', status: 'ok' },
-  { date: '2027-04-18', venue: 'Casino de Paris', city: 'Paris', status: 'flux' },
-];
-const songbookDates = [
-  { date: '2027-09-12', venue: 'Kunsthaus', city: 'Zurich', status: 'ok' },
-  { date: '2027-09-19', venue: 'Stade de Suisse', city: 'Berne', status: 'ok' },
-  { date: '2027-10-03', venue: 'Victoria Hall', city: 'Genève', status: 'prem' },
-];
-
-function renderTourDates() {
-  if (isAdminPage) return;
-  const lang = currentLang;
-  const labels = {
-    ok: lang === 'fr' ? 'Disponible' : 'Available',
-    sold: lang === 'fr' ? 'Complet' : 'Sold out',
-    prem: lang === 'fr' ? 'Première' : 'Premiere',
-    flux: 'Flux'
-  };
-  function badge(s) { return `<span class="badge ${s}">${labels[s]}</span>`; }
-  function fmt(ds) {
-    const d = new Date(ds);
-    return d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  }
-  const fr = document.getElementById('tourDatesFR');
-  const sb = document.getElementById('songbookDates');
-  if (fr) fr.innerHTML = tourDates.map(t => `
-    <div class="date-row">
-      <div class="d">${fmt(t.date)}</div>
-      <div class="v"><strong>${t.venue}</strong><span>${t.city}</span></div>
-      ${badge(t.status)}
-    </div>`).join('');
-  if (sb) sb.innerHTML = songbookDates.map(t => `
-    <div class="date-row">
-      <div class="d">${fmt(t.date)}</div>
-      <div class="v"><strong>${t.venue}</strong><span>${t.city}</span></div>
-      ${badge(t.status)}
-    </div>`).join('');
-}
-
-/* ============================================================
-   ADMIN PAGE LOGIC
-   ============================================================ */
-function handleAdminLogin() {
-  const user = document.getElementById('adminUser').value.trim();
-  const pass = document.getElementById('adminPass').value.trim();
-  const err = document.getElementById('loginError');
-  
-  if (user === 'admin' && pass === 'admin123') {
-    sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-    document.getElementById('loginView').style.display = 'none';
-    
-    const overlay = document.getElementById('adminBufferOverlay');
-    const fillEl = document.getElementById('adminBufferFill');
-    
-    overlay.classList.add('active');
-    
-    fillEl.style.transition = 'none';
-    fillEl.style.width = '0%';
-    
-    setTimeout(() => {
-      fillEl.style.transition = 'width 6s ease-in-out';
-      fillEl.style.width = '100%';
-    }, 50);
-
-    setTimeout(() => {
-      overlay.classList.remove('active');
-      showAdminDashboard();
-    }, 6000);
-    
-  } else {
-    err.style.display = 'block';
-    err.textContent = 'Identifiants invalides. Utilisez admin / admin123.';
-  }
-}
-
-function showAdminDashboard() {
-  document.getElementById('loginView').style.display = 'none';
-  document.getElementById('adminMain').classList.add('active');
-  
-  const adminWelcome = document.getElementById('adminWelcomeMsg');
-  if (adminWelcome) {
-    adminWelcome.textContent = 'Bienvenue, Admin';
-  }
-  
-  adminLoadBookings();
-}
-
-function adminLogout() {
-  sessionStorage.removeItem(ADMIN_SESSION_KEY);
-  document.getElementById('adminMain').classList.remove('active');
-  document.getElementById('loginView').style.display = 'flex';
-  document.getElementById('loginError').style.display = 'none';
-}
-
-function formatAdminDate(dateStr) {
-  const d = new Date(dateStr);
-  if (isNaN(d)) return dateStr;
-  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
-function adminLoadBookings() {
-  if (!document.getElementById('adminBookingsTable')) return;
-  const bookings = loadBookings();
-  const tbody = document.getElementById('adminBookingsTable');
-
-  document.getElementById('statTotal').textContent = bookings.length;
-  document.getElementById('statConfirmed').textContent = bookings.filter(b => b.status === 'confirmed').length;
-  document.getElementById('statPending').textContent = bookings.filter(b => b.status === 'pending').length;
-
-  if (!bookings.length) {
-    tbody.innerHTML = `<tr class="empty-row"><td colspan="6">Aucune réservation pour le moment.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = bookings.map(b => `
-    <tr>
-      <td style="color:var(--muted); font-family:monospace;">#${String(b.id).padStart(4, '0')}</td>
-      <td>${b.client}</td>
-      <td>${formatAdminDate(b.date)}</td>
-      <td>${b.venue}</td>
-      <td>
-        <select class="status-select" onchange="adminUpdateStatus(${b.id}, this.value)">
-          <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>En attente</option>
-          <option value="confirmed" ${b.status === 'confirmed' ? 'selected' : ''}>Confirmé</option>
-        </select>
-      </td>
-      <td>
-        <div class="row-actions">
-          <button onclick="adminDeleteBooking(${b.id})">Supprimer</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function adminUpdateStatus(id, status) {
-  const bookings = loadBookings();
-  const b = bookings.find(x => x.id === id);
-  if (b) {
-    b.status = status;
-    saveBookings(bookings);
-    adminLoadBookings();
-  }
-}
-
-function adminDeleteBooking(id) {
-  if (!confirm('Supprimer cette réservation ?')) return;
-  const bookings = loadBookings().filter(b => b.id !== id);
-  saveBookings(bookings);
-  adminLoadBookings();
-}
-
-/* ============================================================
    INIT
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
-  if (isAdminPage) {
-    if (sessionStorage.getItem(ADMIN_SESSION_KEY) === '1') {
-      showAdminDashboard();
-    }
-    const passInput = document.getElementById('adminPass');
-    if (passInput) {
-      passInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') handleAdminLogin();
-      });
-    }
-  } else {
-    renderTourDates();
-    document.querySelectorAll('.modal-overlay').forEach(o => {
-      o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('active'); });
-    });
+  // If the user is already logged in, show app, otherwise show login
+  if (localStorage.getItem(USER_KEY)) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'block';
+    document.getElementById('userAvatar').textContent = getCurrentUser().charAt(0).toUpperCase();
   }
+
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('active'); });
+  });
 });
