@@ -1,85 +1,132 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin · Stephan Eicher</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOVEST - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin-specific overrides */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .admin-card {
+            background-color: var(--dash-card);
+            border: 1px solid var(--dash-border);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .admin-form-group {
+            margin-bottom: 1.5rem;
+        }
+        .admin-form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--dash-muted);
+            margin-bottom: 0.5rem;
+        }
+        .admin-form-group input, .admin-form-group select {
+            width: 100%;
+            background-color: #1a1a1a;
+            border: 1px solid var(--dash-border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: var(--dash-text);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .admin-btn {
+            background-color: var(--dash-accent);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .admin-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
 </head>
-<body class="admin-page">
+<body>
 
-  <div class="dashboard-overlay" id="adminBufferOverlay">
-    <div class="buffer-screen active" id="adminBufferScreen">
-      <div class="buffer-text" style="font-size: 2rem; color: var(--text); font-weight: 300;">Welcome, Admin</div>
-      <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="adminBufferFill"></div></div>
-    </div>
-  </div>
+    <!-- =========================================
+         SIDEBAR (Admin Context)
+         ========================================= -->
+    <div class="sidebar">
+        <div class="logo">STOVEST.</div>
+        
+        <div class="nav-section">
+            <div class="nav-label">Admin Menu</div>
+            <div class="nav-item active">Dashboard</div>
+            <div class="nav-item">User Management</div>
+            <div class="nav-item">System Settings</div>
+            <div class="nav-item">Logs</div>
+        </div>
 
-  <header class="admin-topbar">
-    <a href="index.html" class="brand">STEPHAN EICHER <span>· Admin</span></a>
-    <a href="index.html" class="back-link">← Retour au site</a>
-  </header>
-
-  <div class="admin-login-wrap" id="loginView">
-    <div class="admin-login-box">
-      <h2>Admin <span>Login</span></h2>
-      <p class="sub">Accès administrateur pour la gestion des réservations.</p>
-      <div class="error" id="loginError">Identifiants invalides.</div>
-      <label for="adminUser">Nom d’utilisateur</label>
-      <input type="text" id="adminUser" placeholder="admin" value="admin">
-      <label for="adminPass">Mot de passe</label>
-      <input type="password" id="adminPass" placeholder="••••••••" value="admin123">
-      <button onclick="handleAdminLogin()">Se connecter</button>
-      <p class="hint">Démo : <code>admin</code> / <code>admin123</code></p>
-    </div>
-  </div>
-
-  <main class="admin-main" id="adminMain">
-    <div class="admin-head">
-      <div>
-        <h1>Admin <span>Panel</span></h1>
-        <p id="adminWelcomeMsg" style="color: var(--admin-purple); font-weight: 500; font-size: 1.1rem; margin-top: 0.5rem;">Bienvenue, Admin</p>
-      </div>
-      <div class="actions">
-        <button onclick="adminLoadBookings()">↻ Rafraîchir</button>
-        <button class="logout" onclick="adminLogout()">Se déconnecter</button>
-      </div>
+        <div class="nav-section" style="margin-top: auto;">
+            <div class="nav-label">Actions</div>
+            <div class="nav-item" onclick="window.location.href='index.html'">← Back to App</div>
+            <div class="nav-item">Sign Out</div>
+        </div>
     </div>
 
-    <div class="admin-stats">
-      <div class="stat-card">
-        <div class="label">Total réservations</div>
-        <div class="value" id="statTotal">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">Confirmées</div>
-        <div class="value" id="statConfirmed">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">En attente</div>
-        <div class="value" id="statPending">0</div>
-      </div>
+    <!-- =========================================
+         MAIN ADMIN CONTENT
+         ========================================= -->
+    <div class="main-content">
+        
+        <div class="top-header">
+            <h2 style="font-size: 1.2rem; font-weight: 600;">Admin Control Panel</h2>
+            <div class="user-profile">
+                <div class="avatar" style="background: #ef4444;">A</div>
+                <div class="user-info">
+                    <div class="name">Administrator</div>
+                    <div class="email">admin@stovest.com</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-content active-tab" style="display: block;">
+            <div class="admin-card">
+                <div class="admin-header">
+                    <h3 style="font-size: 1.1rem;">Platform Configuration</h3>
+                    <span style="font-size: 0.8rem; color: var(--dash-accent);">● System Online</span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); alert('Settings saved successfully!');">
+                    <div class="admin-form-group">
+                        <label>Default Currency</label>
+                        <select>
+                            <option>EUR (€)</option>
+                            <option>USD ($)</option>
+                            <option>GBP (£)</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label>Maintenance Mode</label>
+                        <select>
+                            <option>Disabled</option>
+                            <option>Enabled</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label>API Key (Internal Use)</label>
+                        <input type="text" value="sk_live_51Nz...xxxxxxxx" disabled style="opacity: 0.5; cursor: not-allowed;">
+                    </div>
+                    <button type="submit" class="admin-btn">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
     </div>
 
-    <div class="admin-table-wrap">
-      <div class="head">Toutes les réservations</div>
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Client (Registered)</th>
-            <th>Date</th>
-            <th>Lieu</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="adminBookingsTable"></tbody>
-      </table>
-    </div>
-  </main>
-
-  <script src="script.js"></script>
 </body>
 </html>
