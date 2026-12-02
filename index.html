@@ -1,459 +1,820 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stephan Eicher — Management & Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    :root {
-      --bg:#0a0a0c; --bg-alt:#101014; --bg-card:#16161c; --gold:#c9a87c; --gold-soft:#e0c9a8;
-      --text:#f5f2ed; --muted:#a8a39b; --line:#26262c; --success:#2bc48a; --danger:#ff5252;
-      --radius:12px; --transition:0.3s cubic-bezier(0.22,1,0.36,1);
-      --dash-bg:#09090b; --dash-card:#121215; --dash-border:#27272a; --dash-text:#fafafa;
-      --dash-muted:#a1a1aa; --dash-accent:#2bc48a;
-    }
-    html { scroll-behavior:smooth; }
-    body { background:var(--bg); color:var(--text); font-family:Inter,sans-serif; line-height:1.7; overflow-x:hidden; }
-    .lang-bar { position:fixed; top:0; left:0; right:0; z-index:101; background:rgba(10,10,12,.95); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); padding:.5rem 5%; display:flex; justify-content:flex-end; align-items:center; gap:1rem; font-size:.78rem; }
-    .lang-toggle { display:flex; gap:.4rem; background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:.25rem .6rem; cursor:pointer; }
-    .lang-toggle .active { color:var(--gold); font-weight:500; }
-    .lang-toggle .inactive { color:var(--muted); }
-    nav { position:fixed; top:34px; width:100%; z-index:100; background:rgba(10,10,12,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); padding:1.1rem 5%; display:flex; justify-content:space-between; align-items:center; }
-    nav .logo { font-family:"Playfair Display",serif; font-size:1.35rem; color:var(--text); text-decoration:none; }
-    nav ul { display:flex; gap:2rem; list-style:none; align-items:center; }
-    nav a { color:var(--muted); text-decoration:none; font-size:.88rem; }
-    nav a:hover { color:var(--gold); }
-    .nav-auth button { background:transparent; border:1px solid var(--line); color:var(--muted); padding:.45rem 1rem; border-radius:var(--radius); cursor:pointer; }
-    .hero { min-height:100vh; display:flex; align-items:flex-end; padding:0 5% 7rem; background:radial-gradient(ellipse at 70% 20%, rgba(201,168,124,.18), transparent 55%), linear-gradient(180deg,#1a1410,#0a0a0c 72%); }
-    .hero h1 { font-family:"Playfair Display",serif; font-size:clamp(3rem,10vw,7.5rem); font-weight:400; line-height:.88; background:linear-gradient(180deg,#f5f2ed,#c9a87c); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero .tag { font-family:"Playfair Display",serif; font-style:italic; color:var(--gold); font-size:1.45rem; margin:1rem 0; }
-    .hero p { max-width:540px; color:var(--muted); font-weight:300; }
-    section { padding:5.5rem 5%; max-width:1100px; margin:0 auto; }
-    h2 { font-family:"Playfair Display",serif; font-size:clamp(2.2rem,5vw,3.4rem); font-weight:400; margin-bottom:1.5rem; }
-    .lead { font-size:1.25rem; color:var(--muted); margin-bottom:2rem; max-width:700px; }
-    .bio p { margin-bottom:1.4rem; color:#d0ccc5; font-weight:300; }
-    .bio h3 { font-family:"Playfair Display",serif; font-size:1.6rem; margin:2.5rem 0 1rem; color:var(--gold-soft); }
-    .album-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem; }
-    .album-card { background:var(--bg-card); border:1px solid var(--line); padding:1.6rem; border-radius:var(--radius); }
-    .album-card .year { color:var(--gold); font-size:.85rem; }
-    .album-card h4 { font-family:"Playfair Display",serif; font-size:1.35rem; margin:.4rem 0 .6rem; font-weight:400; }
-    .album-card p { color:var(--muted); }
-    .tour-section { padding:5rem 5%; max-width:100%; background:linear-gradient(180deg,#101014,#0a0a0c); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-    .tour-section > * { max-width:1100px; margin-left:auto; margin-right:auto; }
-    .date-row { display:grid; grid-template-columns:150px 1fr 140px; padding:1.2rem 0; border-bottom:1px solid var(--line); align-items:center; }
-    .date-row .d { font-family:"Playfair Display",serif; color:var(--gold); }
-    .date-row .v span { color:var(--muted); font-size:.9rem; display:block; }
-    .badge { font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; padding:.35rem .8rem; text-align:center; }
-    .badge.ok { background:var(--success); color:#000; }
-    .badge.sold { background:var(--danger); color:#fff; }
-    .badge.prem { background:var(--gold); color:#0a0a0c; }
-    footer { padding:4rem 5%; text-align:center; border-top:1px solid var(--line); color:var(--muted); }
-    .modal-overlay { position:fixed; inset:0; z-index:300; background:rgba(8,8,10,.85); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; padding:2rem; }
-    .modal-overlay.active { display:flex; }
-    .modal-box { background:var(--bg-card); border:1px solid var(--line); border-radius:12px; padding:2.5rem; width:100%; max-width:420px; }
-    .modal-box h3 { font-family:"Playfair Display",serif; font-size:1.6rem; margin-bottom:1rem; }
-    .modal-box h3 span { color:var(--gold); }
-    .modal-box label { display:block; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:.8rem 0 .4rem; }
-    .modal-box input { width:100%; padding:.8rem 1rem; background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius); color:var(--text); }
-    .modal-actions { display:flex; gap:.8rem; margin-top:1rem; }
-    .modal-actions button { flex:1; padding:.8rem; border-radius:var(--radius); cursor:pointer; }
-    .btn-primary { background:var(--gold); border:1px solid var(--gold); color:#0a0a0c; }
-    .btn-secondary { background:transparent; border:1px solid var(--line); color:var(--muted); }
-    .dashboard-overlay { position:fixed; inset:0; z-index:200; background:var(--dash-bg); display:none; }
-    .dashboard-overlay.active { display:flex; }
-    .buffer-screen { display:none; flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; width:100%; height:100vh; }
-    .buffer-screen.active { display:flex; }
-    .buffer-text { color:var(--dash-text); font-size:1.6rem; font-weight:300; }
-    .buffer-bar { width:260px; height:4px; background:var(--dash-border); border-radius:2px; overflow:hidden; }
-    .buffer-bar .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--dash-accent),#fff); transition:width 7s cubic-bezier(.22,1,.36,1); }
-    .dash-layout { display:none; width:100%; height:100vh; }
-    .dash-layout.active { display:flex; }
-    .dash-sidebar { width:240px; background:#000; border-right:1px solid var(--dash-border); padding:1.6rem 1.2rem; }
-    .dash-brand { font-size:1.4rem; font-weight:700; margin-bottom:2rem; }
-    .dash-brand span { color:var(--dash-accent); }
-    .dash-menu-label { font-size:.68rem; text-transform:uppercase; color:var(--dash-muted); letter-spacing:.1em; margin:1.2rem 0 .6rem; }
-    .dash-nav-item { display:flex; align-items:center; gap:10px; padding:.7rem .9rem; border-radius:8px; color:var(--dash-muted); cursor:pointer; }
-    .dash-nav-item.active, .dash-nav-item:hover { background:#1a1a1f; color:var(--dash-text); }
-    .dash-nav-item.active { box-shadow:inset 3px 0 0 var(--dash-accent); }
-    .dash-main { flex:1; overflow:auto; }
-    .dash-topbar { display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.5rem; border-bottom:1px solid var(--dash-border); position:sticky; top:0; background:rgba(9,9,11,.92); }
-    .dash-search { background:#18181b; border:1px solid var(--dash-border); padding:.55rem 1rem; border-radius:20px; color:var(--dash-text); width:300px; }
-    .dash-profile { display:flex; align-items:center; gap:10px; }
-    .dash-avatar { width:36px; height:36px; border-radius:50%; background:var(--dash-accent); color:#000; display:flex; align-items:center; justify-content:center; font-weight:700; }
-    .dash-content { padding:1.4rem; }
-    #tab-overview {
-      min-height:calc(100vh - 70px);
-      margin:-1.4rem;
-      padding:1.6rem 1.2rem 2.5rem;
-      background:linear-gradient(165deg, #eef1f8 0%, #f3eef8 45%, #e8edf6 100%);
-    }
-    .wallet-wrap {
-      max-width:420px; width:100%; margin:0 auto;
-      display:flex; flex-direction:column; gap:1rem;
-    }
-    .wallet-top {
-      display:flex; justify-content:space-between; align-items:center;
-      margin-bottom:.35rem;
-    }
-    .wallet-avatar {
-      width:44px; height:44px; border-radius:50%;
-      background:#fce7f3; color:#db2777; display:grid; place-items:center;
-      font-weight:700; font-size:1.05rem; border:2px solid #fff;
-      box-shadow:0 2px 10px rgba(0,0,0,.06);
-    }
-    .wallet-icons { display:flex; gap:.55rem; }
-    .wallet-icon-btn {
-      width:42px; height:42px; border-radius:50%; background:#fff; border:none;
-      display:grid; place-items:center; box-shadow:0 2px 10px rgba(0,0,0,.06);
-      font-size:.95rem; position:relative; cursor:pointer;
-    }
-    .wallet-icon-btn .badge {
-      position:absolute; top:-3px; right:-3px; background:#f59e0b; color:#fff;
-      font-size:.6rem; font-weight:700; padding:2px 5px; border-radius:10px; border:2px solid #fff;
-    }
-    .wallet-card, .streak-card, .tx-card {
-      background:#fff; color:#111; border-radius:24px; padding:1.5rem 1.35rem;
-      box-shadow:0 12px 32px rgba(15,23,42,.06);
-    }
-    .bal-row { display:flex; justify-content:space-between; align-items:flex-start; }
-    .bal { font-size:2.75rem; font-weight:700; letter-spacing:-1.8px; line-height:1; color:#111; }
-    .eur-pill {
-      background:#f8fafc; border:1px solid #e5e7eb; border-radius:999px;
-      padding:.4rem .85rem; font-size:.88rem; color:#6b7280; font-weight:600;
-    }
-    .iban { color:#9ca3af; font-size:.86rem; margin:.85rem 0 1.35rem; display:flex; align-items:center; gap:6px; }
-    .w-actions { display:flex; gap:.75rem; }
-    .w-actions button {
-      flex:1; padding:1rem; border-radius:14px; font-weight:600; cursor:pointer; font-size:.95rem;
-      display:flex; align-items:center; justify-content:center; gap:8px;
-    }
-    .w-black { background:#111; color:#fff; border:0; }
-    .w-white { background:#fff; color:#111; border:1.5px solid #e5e7eb; }
-    .streak-card { position:relative; margin-top:.55rem; padding-top:1.6rem; }
-    .streak-badge {
-      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-      background:#fff; border:1px solid #e5e7eb; border-radius:999px;
-      padding:.4rem 1.1rem; font-size:.9rem; font-weight:600;
-      box-shadow:0 4px 12px rgba(0,0,0,.06);
-    }
-    .streak-title { text-align:center; margin:0 0 1.2rem; font-weight:500; color:#111; }
-    .streak-days { display:flex; justify-content:space-between; }
-    .day { display:flex; flex-direction:column; align-items:center; gap:8px; font-size:.72rem; color:#9ca3af; font-weight:500; }
-    .dot {
-      width:26px; height:26px; border-radius:50%;
-      border:2px solid #2bc48a; background:transparent;
-    }
-    .tx-card { padding:0 1.35rem 1rem; }
-    .tx-date { color:#9ca3af; font-size:.82rem; font-weight:500; padding:1.1rem 0 .55rem; }
-    .tx-item {
-      display:flex; justify-content:space-between; align-items:center;
-      padding:1rem 0; border-top:1px solid #f1f5f9;
-    }
-    .tx-left { display:flex; gap:12px; align-items:center; }
-    .tx-icon {
-      width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
-      color:#fff; font-weight:700; font-size:.78rem; flex-shrink:0;
-    }
-    .tx-name { font-weight:600; font-size:.95rem; color:#111; }
-    .tx-meta { font-size:.78rem; color:#9ca3af; margin-top:2px; }
-    .tx-amt { font-weight:600; font-size:.95rem; color:#111; }
-    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1rem; }
-    .stat-box, .dash-card { background:var(--dash-card); border:1px solid var(--dash-border); border-radius:16px; padding:1.2rem; }
-    .stat-label, .dash-card-title { font-size:.8rem; color:var(--dash-muted); }
-    .stat-value { font-size:1.7rem; font-weight:600; margin-top:.3rem; }
-    .stat-change { font-size:.8rem; color:var(--dash-accent); margin-top:.35rem; }
-    .port-grid { display:grid; grid-template-columns:2fr 1fr; gap:1rem; }
-    .chart-area { height:220px; margin-top:.8rem; }
-    .chart-area svg { width:100%; height:100%; }
-    .pills span { padding:2px 8px; border:1px solid var(--dash-border); border-radius:12px; font-size:.7rem; margin-left:4px; }
-    .pills .on { background:var(--dash-accent); color:#000; border-color:transparent; }
-    .asset-item { display:flex; justify-content:space-between; padding:.75rem 0; border-bottom:1px solid var(--dash-border); }
-    .asset-info { display:flex; gap:10px; align-items:center; }
-    .asset-icon { width:32px; height:32px; border-radius:8px; display:grid; place-items:center; }
-    .dash-table { width:100%; border-collapse:collapse; margin-top:.6rem; }
-    .dash-table th { text-align:left; padding:.7rem; color:var(--dash-muted); font-size:.78rem; }
-    .dash-table td { padding:.85rem .7rem; border-top:1px solid var(--dash-border); }
-    .placeholder { text-align:center; padding:4rem 1rem; color:var(--dash-muted); }
-    @media (max-width:900px) {
-      nav ul { display:none; }
-      .stats-row, .port-grid, .date-row { grid-template-columns:1fr; }
-      .dash-sidebar { display:none; }
-      .dash-search { width:100%; }
-      .dash-topbar { flex-direction:column; gap:.8rem; align-items:stretch; }
-      .mobile-tabs { display:flex; gap:.4rem; overflow:auto; padding:.6rem 1rem; border-bottom:1px solid var(--dash-border); }
-    }
-    @media (min-width:901px) { .mobile-tabs { display:none; } }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOVEST - Dashboard</title>
+    <style>
+        /* =========================================
+           GLOBAL RESET & VARIABLES
+           ========================================= */
+        :root {
+            --dash-bg: #0a0a0a;
+            --dash-sidebar: #111111;
+            --dash-card: #16161c;
+            --dash-border: #27272a;
+            --dash-text: #fafafa;
+            --dash-muted: #a1a1aa;
+            --dash-accent: #2bc48a;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--dash-bg);
+            color: var(--dash-text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* =========================================
+           SIDEBAR (Image 1 Style)
+           ========================================= */
+        .sidebar {
+            width: 260px;
+            background-color: var(--dash-sidebar);
+            border-right: 1px solid var(--dash-border);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 2.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--dash-muted);
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0.5rem;
+            border-radius: 8px;
+            color: var(--dash-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item:hover {
+            background-color: #1a1a1a;
+            color: var(--dash-text);
+        }
+
+        .nav-item.active {
+            background-color: #27272a;
+            color: var(--dash-text);
+            font-weight: 500;
+        }
+
+        /* =========================================
+           MAIN CONTENT AREA
+           ========================================= */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--dash-border);
+            background-color: var(--dash-bg);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .search-bar {
+            background-color: #1a1a1a;
+            border: 1px solid var(--dash-border);
+            border-radius: 20px;
+            padding: 0.6rem 1rem;
+            width: 300px;
+            color: var(--dash-text);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--dash-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+            font-size: 0.9rem;
+        }
+
+        .user-info .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .user-info .email {
+            font-size: 0.75rem;
+            color: var(--dash-muted);
+        }
+
+        /* Tab Content Visibility */
+        .dash-content {
+            padding: 2rem;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dash-content.active-tab {
+            display: block; /* Shown when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           OVERVIEW TAB (Image 2 - Wallet Style)
+           ========================================= */
+        .overview-wallet {
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .wallet-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.75rem 1.5rem;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .wallet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .balance-amount {
+            font-size: 2.75rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            color: #09090b;
+            line-height: 1;
+        }
+
+        .currency-selector {
+            background: #f4f4f5;
+            padding: 0.4rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            color: #52525b;
+            cursor: pointer;
+            border: 1px solid #e4e4e7;
+        }
+
+        .iban {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #71717a;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .wallet-actions .btn-primary,
+        .wallet-actions .btn-secondary {
+            flex: 1;
+            padding: 0.95rem 1rem;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .wallet-actions .btn-primary {
+            background: #09090b;
+            color: #ffffff;
+        }
+
+        .wallet-actions .btn-primary:hover {
+            background: #27272a;
+        }
+
+        .wallet-actions .btn-secondary {
+            background: transparent;
+            color: #09090b;
+            border: 1.5px solid #d4d4d8;
+        }
+
+        .wallet-actions .btn-secondary:hover {
+            background: #f4f4f5;
+        }
+
+        /* Streak Card */
+        .streak-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #e4e4e7;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .streak-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #09090b;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+        }
+
+        .streak-title {
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin: 0.75rem 0 1.25rem;
+            color: #09090b;
+        }
+
+        .streak-days {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: #71717a;
+        }
+
+        .dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #09090b;
+        }
+
+        .dot.empty {
+            background: transparent;
+            border: 2px solid #e4e4e7;
+        }
+
+        /* Transactions Card */
+        .transactions {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #e4e4e7;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tx-date {
+            font-size: 0.85rem;
+            color: #71717a;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .tx-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid #f4f4f5;
+        }
+
+        .tx-item:last-child {
+            border-bottom: none;
+        }
+
+        .tx-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .tx-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .tx-icon.dia { background: #e11d48; }
+        .tx-icon.taxi { background: #3f3f46; font-size: 1.2rem; }
+        .tx-icon.coviran { background: #27272a; }
+
+        .tx-name {
+            font-weight: 500;
+            color: #09090b;
+        }
+
+        .tx-meta {
+            font-size: 0.8rem;
+            color: #71717a;
+            margin-top: 2px;
+        }
+
+        .tx-amount {
+            font-weight: 600;
+            color: #09090b;
+        }
+
+        /* =========================================
+           PORTFOLIO TAB (Image 1 - Dark Dashboard)
+           ========================================= */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background-color: var(--dash-card);
+            border: 1px solid var(--dash-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--dash-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dash-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            font-size: 0.75rem;
+            color: var(--dash-accent);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dash-card {
+            background-color: var(--dash-card);
+            border: 1px solid var(--dash-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .dash-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .dash-card-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dash-muted);
+        }
+
+        .chart-area {
+            width: 100%;
+            height: 200px;
+            position: relative;
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Asset List (Side Panel) */
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--dash-border);
+        }
+
+        .asset-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .asset-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* Table */
+        .dash-table-wrap {
+            background-color: var(--dash-card);
+            border: 1px solid var(--dash-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .dash-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .dash-table th {
+            font-size: 0.75rem;
+            color: var(--dash-muted);
+            font-weight: 500;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--dash-border);
+        }
+
+        .dash-table td {
+            padding: 1rem 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--dash-border);
+        }
+
+        .dash-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .dash-table tr {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .dash-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; /* In a real app, you'd add a hamburger menu here */
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+            .top-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .search-bar {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="lang-bar">
-  <span>Langue</span>
-  <div class="lang-toggle" onclick="toggleLanguage()">
-    <span class="active" id="langFR">FR</span><span>|</span><span class="inactive" id="langEN">EN</span>
-  </div>
-</div>
-<nav>
-  <a href="#" class="logo">STEPHAN EICHER</a>
-  <ul>
-    <li><a href="#bio" data-fr="Biographie" data-en="Biography">Biographie</a></li>
-    <li><a href="#music" data-fr="Musique" data-en="Music">Musique</a></li>
-    <li><a href="#tour" data-fr="Tournée" data-en="Tour">Tournée</a></li>
-    <li><a href="admin.html">Admin</a></li>
-  </ul>
-  <div class="nav-auth"><button onclick="openLogin()" id="loginBtn">Connexion</button></div>
-</nav>
-<header class="hero">
-  <div>
-    <h1>Stephan Eicher</h1>
-    <div class="tag" data-fr="Chansonnier suisse · 1960–" data-en="Swiss Chansonnier · 1960–">Chansonnier suisse · 1960–</div>
-    <p data-fr="Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime." data-en="A career spanning cold wave, electronic experimentation and intimate acoustic songwriting.">Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime.</p>
-  </div>
-</header>
-<section id="bio" class="bio">
-  <h2 data-fr="Biographie" data-en="Biography">Biographie</h2>
-  <p class="lead" data-fr="D’une enfance rebelle près de Berne aux scènes de l’Olympia." data-en="From a rebellious childhood near Bern to the stages of the Olympia.">D’une enfance rebelle près de Berne aux scènes de l’Olympia.</p>
-  <h3 data-fr="Origines & Enfance" data-en="Origins & Childhood">Origines & Enfance</h3>
-  <p data-fr="Stephan Eicher est né le 17 août 1960 à Münchenbuchsee. La musique était déjà dans la maison. À sept ans on lui confie un accordéon trop grand ; il préfère la guitare." data-en="Stephan Eicher was born on 17 August 1960 in Münchenbuchsee. Music was already in the house. At seven he was handed an oversized accordion; he preferred the guitar.">Stephan Eicher est né le 17 août 1960 à Münchenbuchsee. La musique était déjà dans la maison. À sept ans on lui confie un accordéon trop grand ; il préfère la guitare.</p>
-</section>
-<section id="music">
-  <h2 data-fr="Vie musicale" data-en="Musical Life">Vie musicale</h2>
-  <div class="album-grid">
-    <article class="album-card"><div class="year">1983</div><h4>Les Chansons Bleues</h4><p>Déclaration solo inaugurale.</p></article>
-    <article class="album-card"><div class="year">1985</div><h4>I Tell This Night</h4><p>« Two People in a Room ».</p></article>
-    <article class="album-card"><div class="year">2025</div><h4>Poussière d’Or</h4><p>Album actuel. En tournée.</p></article>
-  </div>
-</section>
-<section id="tour" class="tour-section"><h2 data-fr="Actuel & À venir" data-en="Current & Upcoming">Actuel & À venir</h2><div id="tourDatesFR"></div></section>
-<footer>Stephan Eicher · Management</footer>
 
-<div class="modal-overlay" id="loginModal">
-  <div class="modal-box">
-    <h3>Connexion <span>Client</span></h3>
-    <label>Nom d’utilisateur</label>
-    <input id="loginUser" value="client">
-    <label>Mot de passe</label>
-    <input id="loginPass" type="password" value="client123">
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal('loginModal')">Annuler</button>
-      <button class="btn-primary" onclick="handleLogin()">Se connecter</button>
+    <!-- =========================================
+         SIDEBAR
+         ========================================= -->
+    <div class="sidebar">
+        <div class="logo">STOVEST.</div>
+        
+        <div class="nav-section">
+            <div class="nav-label">Main Menu</div>
+            <div class="nav-item active" onclick="switchTab('overview', this)">Overview</div>
+            <div class="nav-item" onclick="switchTab('portfolio', this)">Portfolio</div>
+            <div class="nav-item">Analysis</div>
+            <div class="nav-item">Market</div>
+        </div>
+
+        <div class="nav-section" style="margin-top: auto;">
+            <div class="nav-label">Support</div>
+            <div class="nav-item">Sign Out</div>
+        </div>
     </div>
-  </div>
-</div>
 
-<div class="dashboard-overlay" id="dashboardOverlay">
-  <div class="buffer-screen" id="bufferScreen">
-    <div class="buffer-text" id="bufferText">Welcome 👋 Client 👋</div>
-    <div class="buffer-bar"><div class="fill" id="bufferFill"></div></div>
-  </div>
-  <div class="dash-layout" id="dashLayout">
-    <aside class="dash-sidebar">
-      <div class="dash-brand">STOVEST<span>.</span></div>
-      <div class="dash-menu-label">Main Menu</div>
-      <div class="dash-nav-item active" onclick="switchTab('overview', this)">Overview</div>
-      <div class="dash-nav-item" onclick="switchTab('portfolio', this)">Portfolio</div>
-      <div class="dash-nav-item" onclick="switchTab('analysis', this)">Analysis</div>
-      <div class="dash-nav-item" onclick="switchTab('market', this)">Market</div>
-      <div class="dash-menu-label">Support</div>
-      <div class="dash-nav-item" onclick="closeDashboard()">Sign Out</div>
-    </aside>
-    <main class="dash-main">
-      <header class="dash-topbar">
-        <input class="dash-search" placeholder="Ask stocks or anything...">
-        <div class="dash-profile">
-          <div class="dash-avatar" id="dashAvatar">C</div>
-          <div>
-            <div id="dashUserName" style="font-weight:600;font-size:.85rem;">Client</div>
-            <div style="font-size:.7rem;color:var(--dash-muted);">client@flux.com</div>
-          </div>
-        </div>
-      </header>
-      <div class="mobile-tabs">
-        <div class="dash-nav-item" onclick="switchTab('overview', this)">Overview</div>
-        <div class="dash-nav-item" onclick="switchTab('portfolio', this)">Portfolio</div>
-        <div class="dash-nav-item" onclick="closeDashboard()">Out</div>
-      </div>
-
-      <div class="dash-content" id="tab-overview">
-        <div class="wallet-wrap">
-          <div class="wallet-top">
-            <div class="wallet-avatar" id="walletAvatar">C</div>
-            <div class="wallet-icons">
-              <button class="wallet-icon-btn" type="button" title="Security">🔒<span class="badge">4%</span></button>
-              <button class="wallet-icon-btn" type="button" title="Boost">✨</button>
-              <button class="wallet-icon-btn" type="button" title="Search">🔍</button>
-            </div>
-          </div>
-          <div class="wallet-card">
-            <div class="bal-row">
-              <div class="bal">0,00 €</div>
-              <div class="eur-pill">EUR ▾</div>
-            </div>
-            <div class="iban">⌂ FR76 1774 … 6312 1784 387</div>
-            <div class="w-actions">
-              <button class="w-black" type="button">↑ Add Money</button>
-              <button class="w-white" type="button">▶ Transfer</button>
-            </div>
-          </div>
-          <div class="streak-card">
-            <div class="streak-badge">0 days</div>
-            <div class="streak-title">Reach a 7 days streak ›</div>
-            <div class="streak-days">
-              <div class="day"><span>Sun</span><div class="dot"></div></div>
-              <div class="day"><span>Mon</span><div class="dot"></div></div>
-              <div class="day"><span>Tue</span><div class="dot"></div></div>
-              <div class="day"><span>Wed</span><div class="dot"></div></div>
-              <div class="day"><span>Thu</span><div class="dot"></div></div>
-              <div class="day"><span>Fri</span><div class="dot"></div></div>
-              <div class="day"><span>Sat</span><div class="dot"></div></div>
-              <div class="day"><span>Sun</span><div class="dot"></div></div>
-            </div>
-          </div>
-          <div class="tx-card">
-            <div class="tx-date">01 Aug 2026</div>
-            <div class="tx-item">
-              <div class="tx-left">
-                <div class="tx-icon" style="background:#e11d48;">Dia</div>
-                <div>
-                  <div class="tx-name">Dia</div>
-                  <div class="tx-meta">4:19 PM · Pending</div>
+    <!-- =========================================
+         MAIN CONTENT
+         ========================================= -->
+    <div class="main-content">
+        
+        <!-- Top Header -->
+        <div class="top-header">
+            <input type="text" class="search-bar" placeholder="Ask stocks or anything...">
+            <div class="user-profile">
+                <div class="avatar">C</div>
+                <div class="user-info">
+                    <div class="name">Client</div>
+                    <div class="email">client@flux.com</div>
                 </div>
-              </div>
-              <div class="tx-amt">0,00 €</div>
             </div>
-            <div class="tx-item">
-              <div class="tx-left">
-                <div class="tx-icon" style="background:#f3f4f6;color:#111;">🚇</div>
-                <div>
-                  <div class="tx-name">Lic Taxi 716</div>
-                  <div class="tx-meta">3:22 PM · Pending</div>
+        </div>
+
+        <!-- =========================================
+             TAB 1: OVERVIEW (Image 2 Style)
+             ========================================= -->
+        <div class="dash-content active-tab" id="tab-overview">
+            <div class="overview-wallet">
+                <!-- Balance Card -->
+                <div class="wallet-card">
+                    <div class="wallet-header">
+                        <div class="balance-amount">0,00 €</div>
+                        <div class="currency-selector">EUR ▾</div>
+                    </div>
+                    <div class="iban">
+                        <span class="bank-icon">⌂</span>
+                        FR76 1774 … 6312 1784 387
+                    </div>
+                    <div class="wallet-actions">
+                        <button class="btn-primary"><span>↑</span> Add Money</button>
+                        <button class="btn-secondary"><span>▶</span> Transfer</button>
+                    </div>
                 </div>
-              </div>
-              <div class="tx-amt">0,00 €</div>
-            </div>
-            <div class="tx-date">31 Jul 2026</div>
-            <div class="tx-item">
-              <div class="tx-left">
-                <div class="tx-icon" style="background:#e0f2fe;color:#0284c7;">C</div>
-                <div>
-                  <div class="tx-name">Coviran</div>
-                  <div class="tx-meta">Pending</div>
+
+                <!-- Streak Card -->
+                <div class="streak-card">
+                    <div class="streak-badge">0 days</div>
+                    <div class="streak-title">Reach a 7 days streak ›</div>
+                    <div class="streak-days">
+                        <div class="day"><span>Sun</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Mon</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Tue</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Wed</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Thu</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Fri</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Sat</span><div class="dot empty"></div></div>
+                        <div class="day"><span>Sun</span><div class="dot empty"></div></div>
+                    </div>
                 </div>
-              </div>
-              <div class="tx-amt">0,00 €</div>
+
+                <!-- Recent Transactions -->
+                <div class="transactions">
+                    <div class="tx-date">01 Aug 2026</div>
+                    <div class="tx-item">
+                        <div class="tx-left">
+                            <div class="tx-icon dia">Dia</div>
+                            <div>
+                                <div class="tx-name">Dia</div>
+                                <div class="tx-meta">4:19 PM · Pending</div>
+                            </div>
+                        </div>
+                        <div class="tx-amount">0,00 €</div>
+                    </div>
+                    <div class="tx-item">
+                        <div class="tx-left">
+                            <div class="tx-icon taxi">🚕</div>
+                            <div>
+                                <div class="tx-name">Lic Taxi 716</div>
+                                <div class="tx-meta">3:22 PM · Pending</div>
+                            </div>
+                        </div>
+                        <div class="tx-amount">0,00 €</div>
+                    </div>
+                    <div class="tx-date" style="margin-top: 1.5rem;">31 Jul 2026</div>
+                    <div class="tx-item">
+                        <div class="tx-left">
+                            <div class="tx-icon coviran">C</div>
+                            <div>
+                                <div class="tx-name">Coviran</div>
+                                <div class="tx-meta">—</div>
+                            </div>
+                        </div>
+                        <div class="tx-amount">0,00 €</div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
 
-      <div class="dash-content" id="tab-portfolio" style="display:none;">
-        <div class="stats-row">
-          <div class="stat-box"><div class="stat-label">Total Holding</div><div class="stat-value">0€</div><div class="stat-change">+0.00%</div></div>
-          <div class="stat-box"><div class="stat-label">Net Revenue</div><div class="stat-value">0€</div><div class="stat-change">+0%</div></div>
-          <div class="stat-box"><div class="stat-label">Quarterly Goal</div><div class="stat-value">0%</div><div class="stat-change">0€ / 1M€</div></div>
-          <div class="stat-box"><div class="stat-label">New Orders</div><div class="stat-value">0</div><div class="stat-change">+0%</div></div>
-        </div>
-        <div class="port-grid">
-          <div class="dash-card">
-            <div style="display:flex;justify-content:space-between;"><div class="dash-card-title">Portfolio Performance</div><div class="pills"><span>1D</span><span class="on">1M</span><span>1Y</span></div></div>
-            <div class="chart-area">
-              <svg viewBox="0 0 500 150" preserveAspectRatio="none">
-                <path d="M0,150 L0,100 Q50,120 100,90 T200,110 T300,50 T400,80 T500,20 L500,150 Z" fill="rgba(43,196,138,0.2)"/>
-                <path d="M0,100 Q50,120 100,90 T200,110 T300,50 T400,80 T500,20" fill="none" stroke="#2bc48a" stroke-width="2"/>
-              </svg>
+        <!-- =========================================
+             TAB 2: PORTFOLIO (Image 1 Style)
+             ========================================= -->
+        <div class="dash-content" id="tab-portfolio">
+            
+            <!-- KPI Cards -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-label">Total Holding</div>
+                    <div class="stat-value">0€</div>
+                    <div class="stat-change">+0.00%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Net Revenue</div>
+                    <div class="stat-value">0€</div>
+                    <div class="stat-change">+0%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Quarterly Goal</div>
+                    <div class="stat-value">0%</div>
+                    <div class="stat-change">0€ / 1M€</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">New Orders</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change">+0%</div>
+                </div>
             </div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-title">My Portfolio</div>
-            <div class="asset-item"><div class="asset-info"><div class="asset-icon" style="background:#000;">🍎</div><div><strong>AAPL</strong><div style="color:var(--dash-muted);font-size:.75rem;">Apple Inc.</div></div></div><div>0€<div style="color:var(--dash-accent);font-size:.75rem;">+0%</div></div></div>
-            <div class="asset-item"><div class="asset-info"><div class="asset-icon" style="background:#cc0000;">T</div><div><strong>TSLA</strong><div style="color:var(--dash-muted);font-size:.75rem;">Tesla Inc.</div></div></div><div>0€<div style="color:var(--dash-accent);font-size:.75rem;">+0%</div></div></div>
-          </div>
-        </div>
-        <div class="dash-card" style="margin-top:1rem;">
-          <div class="dash-card-title">Portfolio Overview</div>
-          <table class="dash-table">
-            <thead><tr><th>Stock</th><th>Last Price</th><th>Change</th><th>Market Cap</th><th>Volume</th></tr></thead>
-            <tbody>
-              <tr><td><strong>TSLA</strong></td><td>0€</td><td style="color:var(--dash-accent);">+0%</td><td>0€</td><td>0</td></tr>
-              <tr><td><strong>AAPL</strong></td><td>0€</td><td style="color:var(--danger);">-0%</td><td>0€</td><td>0</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
 
-      <div class="dash-content" id="tab-analysis" style="display:none;"><div class="dash-card placeholder"><h2>Analysis</h2><p>No positions yet.</p></div></div>
-      <div class="dash-content" id="tab-market" style="display:none;"><div class="dash-card placeholder"><h2>Market</h2><p>Watchlist is empty.</p></div></div>
-    </main>
-  </div>
-</div>
+            <!-- Chart & Side Panel Grid -->
+            <div class="dashboard-grid">
+                <!-- Chart Card -->
+                <div class="dash-card main-chart">
+                    <div class="dash-card-header">
+                        <div class="dash-card-title">Portfolio Performance</div>
+                        <div style="display: flex; gap: 5px;">
+                            <span style="padding: 2px 8px; border: 1px solid var(--dash-border); border-radius: 12px; font-size: 0.7rem;">1D</span>
+                            <span style="padding: 2px 8px; background: var(--dash-accent); color: #000; border-radius: 12px; font-size: 0.7rem; font-weight: 600;">1M</span>
+                            <span style="padding: 2px 8px; border: 1px solid var(--dash-border); border-radius: 12px; font-size: 0.7rem;">1Y</span>
+                        </div>
+                    </div>
+                    <div class="chart-area">
+                        <svg class="chart-svg" viewBox="0 0 500 150" preserveAspectRatio="none">
+                            <path d="M0,150 L0,100 Q50,120 100,90 T200,110 T300,50 T400,80 T500,20 L500,150 Z" fill="rgba(43,196,138,0.2)"/>
+                            <path d="M0,100 Q50,120 100,90 T200,110 T300,50 T400,80 T500,20" fill="none" stroke="#2bc48a" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
 
-<script>
-  let currentLang = 'fr';
-  function toggleLanguage() {
-    currentLang = currentLang === 'fr' ? 'en' : 'fr';
-    document.getElementById('langFR').className = currentLang === 'fr' ? 'active' : 'inactive';
-    document.getElementById('langEN').className = currentLang === 'en' ? 'active' : 'inactive';
-    document.querySelectorAll('[data-fr]').forEach(el => {
-      el.textContent = currentLang === 'fr' ? el.getAttribute('data-fr') : el.getAttribute('data-en');
-    });
-    renderTourDates();
-  }
-  function openLogin() { document.getElementById('loginModal').classList.add('active'); }
-  function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-  function handleLogin() {
-    const user = document.getElementById('loginUser').value.trim();
-    const pass = document.getElementById('loginPass').value.trim();
-    if (user && pass) { closeModal('loginModal'); startDashboardBuffer(user); }
-  }
-  function startDashboardBuffer(user) {
-    const displayName = user.charAt(0).toUpperCase() + user.slice(1);
-    const overlay = document.getElementById('dashboardOverlay');
-    const bufferScreen = document.getElementById('bufferScreen');
-    const dashLayout = document.getElementById('dashLayout');
-    const fillEl = document.getElementById('bufferFill');
-    document.getElementById('bufferText').innerHTML = `Welcome 👋 <strong>${displayName}</strong> 👋`;
-    overlay.classList.add('active');
-    bufferScreen.classList.add('active');
-    dashLayout.classList.remove('active');
-    fillEl.style.transition = 'none';
-    fillEl.style.width = '0%';
-    setTimeout(() => { fillEl.style.transition = 'width 7s cubic-bezier(0.22, 1, 0.36, 1)'; fillEl.style.width = '100%'; }, 50);
-    setTimeout(() => {
-      bufferScreen.classList.remove('active');
-      dashLayout.classList.add('active');
-      document.getElementById('dashAvatar').textContent = displayName.charAt(0);
-      document.getElementById('dashUserName').textContent = displayName;
-      const wa = document.getElementById('walletAvatar');
-      if (wa) wa.textContent = displayName.charAt(0);
-    }, 7200);
-  }
-  function closeDashboard() {
-    document.getElementById('dashboardOverlay').classList.remove('active');
-    document.getElementById('bufferScreen').classList.remove('active');
-    document.getElementById('dashLayout').classList.remove('active');
-  }
-  function switchTab(tabId, el) {
-    document.querySelectorAll('.dash-content').forEach(tab => tab.style.display = 'none');
-    const pane = document.getElementById('tab-' + tabId);
-    pane.style.display = tabId === 'overview' ? 'block' : 'block';
-    document.querySelectorAll('.dash-sidebar .dash-nav-item').forEach(item => item.classList.remove('active'));
-    if (el && el.parentElement.classList.contains('dash-sidebar')) el.classList.add('active');
-  }
-  const tourDates = [
-    { date: '2026-12-15', venue: 'Olympia', city: 'Paris', status: 'sold' },
-    { date: '2027-02-10', venue: 'Zénith', city: 'Lille', status: 'ok' },
-    { date: '2027-03-05', venue: 'Halle Tony Garnier', city: 'Lyon', status: 'prem' }
-  ];
-  function renderTourDates() {
-    const labels = currentLang === 'fr'
-      ? { ok: 'Disponible', sold: 'Complet', prem: 'Première' }
-      : { ok: 'Available', sold: 'Sold out', prem: 'Premiere' };
-    const fmt = ds => new Date(ds).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    document.getElementById('tourDatesFR').innerHTML = tourDates.map(t => `
-      <div class="date-row"><div class="d">${fmt(t.date)}</div><div class="v"><strong>${t.venue}</strong><span>${t.city}</span></div><span class="badge ${t.status}">${labels[t.status]}</span></div>`).join('');
-  }
-  document.addEventListener('DOMContentLoaded', renderTourDates);
-</script>
+                <!-- My Portfolio Side Panel -->
+                <div class="dash-card side-panel">
+                    <div class="dash-card-header">
+                        <div class="dash-card-title">My Portfolio</div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-info">
+                            <div class="asset-icon" style="background: #000; color: #fff;">🍎</div>
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 600;">AAPL</div>
+                                <div style="font-size: 0.7rem; color: var(--dash-muted);">Apple Inc.</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.9rem; font-weight: 600;">0€</div>
+                            <div style="font-size: 0.7rem; color: var(--dash-accent);">+0%</div>
+                        </div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-info">
+                            <div class="asset-icon" style="background: #cc0000; color: #fff;">T</div>
+                            <div>
+                                <div style="font-size: 0.9rem; font-weight: 600;">TSLA</div>
+                                <div style="font-size: 0.7rem; color: var(--dash-muted);">Tesla Inc.</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.9rem; font-weight: 600;">0€</div>
+                            <div style="font-size: 0.7rem; color: var(--dash-accent);">+0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Table -->
+            <div class="dash-table-wrap">
+                <div class="dash-card-header">
+                    <div class="dash-card-title">Portfolio Overview</div>
+                </div>
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>Stock</th>
+                            <th>Last Price</th>
+                            <th>Change</th>
+                            <th>Market Cap</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="alert('Viewing TSLA details...')">
+                            <td><strong>TSLA</strong></td>
+                            <td>0€</td>
+                            <td style="color: var(--dash-accent);">+0%</td>
+                            <td>0€</td>
+                        </tr>
+                        <tr onclick="alert('Viewing AAPL details...')">
+                            <td><strong>AAPL</strong></td>
+                            <td>0€</td>
+                            <td style="color: var(--danger);">-0%</td>
+                            <td>0€</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT (Tab Switching Logic)
+         ========================================= -->
+    <script>
+        function switchTab(tabId, element) {
+            // 1. Hide all tab contents
+            const contents = document.querySelectorAll('.dash-content');
+            contents.forEach(content => {
+                content.classList.remove('active-tab');
+            });
+
+            // 2. Show the selected tab content
+            const activeContent = document.getElementById('tab-' + tabId);
+            if (activeContent) {
+                activeContent.classList.add('active-tab');
+            }
+
+            // 3. Update sidebar active state
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
