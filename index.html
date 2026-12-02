@@ -244,7 +244,7 @@
 
 <div class="dashboard-overlay" id="dashboardOverlay">
   <div class="buffer-screen" id="bufferScreen">
-    <div class="buffer-text" id="bufferText">Welcome Client 👋</div>
+    <div class="buffer-text" id="bufferText">Welcome 👋 Client 👋</div>
     <div class="buffer-bar"><div class="fill" id="bufferFill"></div></div>
   </div>
   <div class="dash-layout" id="dashLayout">
@@ -412,7 +412,7 @@
     const bufferScreen = document.getElementById('bufferScreen');
     const dashLayout = document.getElementById('dashLayout');
     const fillEl = document.getElementById('bufferFill');
-    document.getElementById('bufferText').innerHTML = `Welcome <strong>${displayName}</strong> 👋`;
+    document.getElementById('bufferText').innerHTML = `Welcome 👋 <strong>${displayName}</strong> 👋`;
     overlay.classList.add('active');
     bufferScreen.classList.add('active');
     dashLayout.classList.remove('active');
