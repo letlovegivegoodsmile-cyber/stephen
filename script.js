@@ -5,6 +5,7 @@ const USERS_KEY = 'stephan_eicher_users';
 const STORAGE_KEY = 'stephan_eicher_bookings';
 const ADMIN_SESSION_KEY = 'se_admin_logged_in';
 const CLIENT_SESSION_KEY = 'se_client_logged_in';
+const CLICKER_DATA_KEY = 'se_clicker_data';
 
 const DEFAULT_USERS = [
   { id: 1, name: 'Susanne', email: 'susanne@example.com', password: 'password123' },
@@ -38,7 +39,7 @@ function nextId(list) { return list.length ? Math.max(...list.map(b => b.id)) + 
 const isAdminPage = document.body.classList.contains('admin-page');
 
 /* ============================================================
-   LANGUAGE TOGGLE (5 seconds circle swap)
+   LANGUAGE TOGGLE
    ============================================================ */
 let currentLang = 'fr';
 let isSwitchingLang = false;
@@ -158,7 +159,7 @@ function handleLogin() {
 }
 
 /* ============================================================
-   CUSTOMER DASHBOARD
+   CUSTOMER DASHBOARD & CLICKER
    ============================================================ */
 let bufferTimeout = null;
 function startCustomerBuffer(name) {
@@ -173,7 +174,6 @@ function startCustomerBuffer(name) {
   bufferScreen.classList.add('active');
   document.getElementById('clientDashboard').style.display = 'none';
 
-  // Waving emoji added before Welcome and after name
   bufferText.innerHTML = currentLang === 'fr' 
     ? `👋 Bienvenue, <strong style="color:var(--gold); font-size:2.8rem;">${name}</strong> 👋` 
     : `👋 Welcome, <strong style="color:var(--gold); font-size:2.8rem;">${name}</strong> 👋`;
@@ -199,12 +199,12 @@ function openDashboard() {
   document.getElementById('clientDashboard').style.display = 'flex';
   document.body.classList.add('dashboard-open');
   renderCustomerDashboard();
+  initClicker();
 }
 
 function switchView(view) {
   document.getElementById('nav-overview').classList.remove('active');
   document.getElementById('nav-portfolio').classList.remove('active');
-  
   document.getElementById('view-overview').style.display = 'none';
   document.getElementById('view-portfolio').style.display = 'none';
 
@@ -243,20 +243,134 @@ function triggerLogout() {
   }, 3000);
 }
 
+/* ============================================================
+   CLICKER LOGIC (6 clicks daily)
+   ============================================================ */
+let clickerTimer = null;
+
+function initClicker() {
+  const session = JSON.parse(sessionStorage.getItem(CLIENT_SESSION_KEY));
+  if (!session) return;
+  
+  const data = getClickerData();
+  updateClickerUI(data);
+  
+  if (data.clicks >= 6 && Date.now() < data.nextReset) {
+    startCountdown(data.nextReset);
+  }
+}
+
+function getClickerData() {
+  const raw = localStorage.getItem(CLICKER_DATA_KEY);
+  if (raw) return JSON.parse(raw);
+  return { clicks: 0, balance: 0, nextReset: 0 };
+}
+
+function saveClickerData(data) {
+  localStorage.setItem(CLICKER_DATA_KEY, JSON.stringify(data));
+}
+
+function handleClicker() {
+  const data = getClickerData();
+  
+  // Check if waiting for reset
+  if (data.clicks >= 6 && Date.now() < data.nextReset) {
+    return;
+  }
+
+  // If time is up, reset clicks
+  if (Date.now() >= data.nextReset) {
+    data.clicks = 0;
+  }
+
+  // Add 25€
+  data.clicks += 1;
+  data.balance += 25;
+  
+  // If reached 6 clicks, set 24hr timer
+  if (data.clicks >= 6) {
+    data.nextReset = Date.now() + (24 * 60 * 60 * 1000);
+  }
+
+  saveClickerData(data);
+  updateClickerUI(data);
+  renderCustomerDashboard();
+  
+  if (data.clicks >= 6) {
+    startCountdown(data.nextReset);
+  }
+}
+
+function updateClickerUI(data) {
+  const btn = document.getElementById('clickerBtn');
+  const status = document.getElementById('clickerStatus');
+  
+  if (!btn || !status) return;
+
+  if (data.clicks >= 6 && Date.now() < data.nextReset) {
+    btn.disabled = true;
+    status.textContent = currentLang === 'fr' ? "Veuillez patienter..." : "Please wait...";
+    status.style.color = "var(--warning)";
+  } else {
+    btn.disabled = false;
+    status.textContent = currentLang === 'fr' ? `${data.clicks} / 6 Clics aujourd'hui` : `${data.clicks} / 6 Clicks today`;
+    status.style.color = "var(--accent-green)";
+  }
+}
+
+function startCountdown(nextReset) {
+  if (clickerTimer) clearInterval(clickerTimer);
+  const status = document.getElementById('clickerStatus');
+  const btn = document.getElementById('clickerBtn');
+  
+  clickerTimer = setInterval(() => {
+    const now = Date.now();
+    const diff = nextReset - now;
+    
+    if (diff <= 0) {
+      clearInterval(clickerTimer);
+      const data = getClickerData();
+      data.clicks = 0;
+      saveClickerData(data);
+      updateClickerUI(data);
+      return;
+    }
+
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    
+    status.textContent = currentLang === 'fr' 
+      ? `Prochain bonus dans : ${hours}h ${minutes}m ${seconds}s` 
+      : `Next bonus in: ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+}
+
+function contactManagement() {
+  window.location.href = "mailto:dianavolknant@outlook.com?subject=Demande%20de%20contact%20-%20Stephan%20Eicher&body=Bonjour%2C%20je%20souhaite%20contacter%20le%20management.";
+}
+
+/* ============================================================
+   RENDER DASHBOARD DATA
+   ============================================================ */
 function renderCustomerDashboard() {
   const session = JSON.parse(sessionStorage.getItem(CLIENT_SESSION_KEY));
   if (!session) return;
 
-  // Update Header Info
   document.getElementById('dashUserFullName').textContent = session.name;
   document.getElementById('dashUserEmail').textContent = session.email;
   document.getElementById('dashAvatar').textContent = session.name.charAt(0).toUpperCase();
+
+  // Update Balances
+  const clickerData = getClickerData();
+  document.getElementById('displayBalance').textContent = `${clickerData.balance} €`;
+  document.getElementById('portBalance').textContent = `${clickerData.balance}€`;
+  document.getElementById('streakBadge').textContent = `${Math.min(clickerData.clicks, 6)} days`;
 
   // Load Bookings
   const allBookings = loadBookings();
   const myBookings = allBookings.filter(b => b.clientEmail === session.email);
   
-  // Populate Recent Bookings (Overview Tab)
   const list = document.getElementById('recentBookingsList');
   if (myBookings.length === 0) {
     list.innerHTML = `<div style="color:var(--muted); font-size:0.9rem; padding:1rem 0;">No recent bookings found.</div>`;
@@ -307,7 +421,7 @@ function submitBooking() {
 }
 
 /* ============================================================
-   ADMIN PANEL LOGIC (kept separate)
+   ADMIN LOGIC (Kept for admin.html)
    ============================================================ */
 function handleAdminLogin() {
   const user = document.getElementById('adminUser').value.trim();
@@ -317,27 +431,18 @@ function handleAdminLogin() {
   if (user === 'admin' && pass === 'admin123') {
     sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
     document.getElementById('loginView').style.display = 'none';
-    
     const overlay = document.getElementById('adminBufferOverlay');
     const fillEl = document.getElementById('adminBufferFill');
-    
     overlay.classList.add('active');
-    fillEl.style.transition = 'none';
     fillEl.style.width = '0%';
-    
-    setTimeout(() => {
-      fillEl.style.transition = 'width 6s ease-in-out';
-      fillEl.style.width = '100%';
-    }, 50);
-
+    setTimeout(() => { fillEl.style.width = '100%'; }, 50);
     setTimeout(() => {
       overlay.classList.remove('active');
       showAdminDashboard();
     }, 6000);
-    
   } else {
     err.style.display = 'block';
-    err.textContent = 'Identifiants invalides. Utilisez admin / admin123.';
+    err.textContent = 'Identifiants invalides.';
   }
 }
 
@@ -381,7 +486,6 @@ function adminLoadBookings() {
   if (!document.getElementById('adminBookingsTable')) return;
   const bookings = loadBookings();
   const tbody = document.getElementById('adminBookingsTable');
-
   document.getElementById('statTotal').textContent = bookings.length;
   document.getElementById('statPending').textContent = bookings.filter(b => b.status === 'pending').length;
 
@@ -411,7 +515,6 @@ function adminLoadUsers() {
   if (!document.getElementById('adminUsersTable')) return;
   const users = loadUsers();
   const tbody = document.getElementById('adminUsersTable');
-
   document.getElementById('statUsers').textContent = users.length;
 
   tbody.innerHTML = users.map(u => `
