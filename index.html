@@ -1,67 +1,297 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stephan Eicher — Management & Biographie</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stephan Eicher — Management & Biographie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">Stephan Eicher</div>
-        <div class="nav-links">
-            <span>FR</span> | <span>EN</span>
-            <!-- NEW LINK TO DASHBOARD -->
-            <a href="dashboard.html" class="login-btn">Client Login</a>
-        </div>
-    </nav>
+<div class="lang-bar">
+  <span>Langue</span>
+  <div class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+    <span id="currentLangText">FR</span>
+  </div>
+</div>
 
-    <header class="hero">
-        <h1>Stephan Eicher</h1>
-        <p class="subtitle">Chansonnier suisse · 1960–</p>
-        <p class="description">Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime. Multilingue, littéraire, toujours en tournée avec la même curiosité inlassable.</p>
+<nav>
+  <a href="#" class="logo">STEPHAN EICHER</a>
+  <ul>
+    <li><a href="#bio" data-fr="Biographie" data-en="Biography">Biographie</a></li>
+    <li><a href="#music" data-fr="Musique" data-en="Music Life">Musique</a></li>
+    <li><a href="#tour" data-fr="Tournée" data-en="Tour">Tournée</a></li>
+    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+  </ul>
+  <div class="nav-auth">
+    <button onclick="openAuth()" id="loginBtn" data-fr="Connexion" data-en="Log in">Connexion</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <h1>Stephan Eicher</h1>
+    <div class="tag" data-fr="Chansonnier suisse · 1960–" data-en="Swiss Chansonnier · 1960–">Chansonnier suisse · 1960–</div>
+    <p data-fr="Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime. Multilingue, littéraire, toujours en tournée avec la même curiosité inlassable." data-en="A career spanning cold wave, electronic experimentation and intimate acoustic songwriting. Multilingual, literary, and still touring with the same restless curiosity.">Une carrière traversant la cold wave, l’expérimentation électronique et l’écriture acoustique intime. Multilingue, littéraire, toujours en tournée avec la même curiosité inlassable.</p>
+  </div>
+</header>
+
+<section id="bio" class="bio">
+  <h2 data-fr="Biographie" data-en="Biography">Biographie</h2>
+  <p class="lead" data-fr="D’une enfance rebelle près de Berne aux scènes de l’Olympia — une vie façonnée par la musique, les langues et un refus délibéré de se fixer." data-en="From a rebellious childhood near Bern to the stages of the Olympia and beyond — a life shaped by music, languages and a deliberate refusal to settle.">D’une enfance rebelle près de Berne aux scènes de l’Olympia — une vie façonnée par la musique, les langues et un refus délibéré de se fixer.</p>
+
+  <h3 data-fr="Origines & Enfance" data-en="Origins & Childhood">Origines & Enfance</h3>
+  <p data-fr="Stephan Eicher est né le 17 août 1960 à Münchenbuchsee, une petite commune juste à l’extérieur de Berne. Sa mère était alsacienne ; son père, d’origine yéniche (jenisch), travaillait comme réparateur de radio-télévision et jouait du violon jazz pendant son temps libre. La musique était déjà présente dans la maison : la cave était remplie d’instruments, de synthétiseurs artisanaux et de magnétophones. À sept ans, on lui confie un accordéon trop grand pour lui ; il préfère rapidement la guitare." data-en="Stephan Eicher was born on 17 August 1960 in Münchenbuchsee, a small municipality just outside Bern. His mother was Alsatian; his father, of Yeniche (Jenisch) origin, worked as a radio-television repairman and played jazz violin in his spare time. Music was already present in the household: the cellar of the family home was filled with instruments, homemade synthesizers and tape machines. At age seven he was handed an accordion that was too large for him; he quickly preferred the guitar.">Stephan Eicher est né le 17 août 1960 à Münchenbuchsee, une petite commune juste à l’extérieur de Berne. Sa mère était alsacienne ; son père, d’origine yéniche (jenisch), travaillait comme réparateur de radio-télévision et jouait du violon jazz pendant son temps libre. La musique était déjà présente dans la maison : la cave était remplie d’instruments, de synthétiseurs artisanaux et de magnétophones. À sept ans, on lui confie un accordéon trop grand pour lui ; il préfère rapidement la guitare.</p>
+
+  <h3 data-fr="Aujourd’hui" data-en="Today">Aujourd’hui</h3>
+  <p data-fr="Maintenant dans la soixantaine, Eicher décrit le travail comme sa « drogue préférée ». Il maintient une empreinte matérielle délibérément légère — vivant par périodes à l’hôtel, gardant instruments et livres dans un garage près de Montreux — tout en restant très productif. Il chante en français, allemand, suisse allemand, anglais et parfois italien ou romanche, traitant la langue elle-même comme un autre instrument. En 2021, il a reçu le Grand Prix Suisse de Musique." data-en="Now in his mid-sixties, Eicher describes work as his “favourite drug.” He maintains a deliberately light material footprint — living for periods in hotels, keeping instruments and books in a garage near Montreux — while remaining highly productive. He sings in French, German, Swiss German, English and occasionally Italian or Romansh, treating language itself as another instrument. In 2021 he received the Swiss Grand Prix Musik.">Maintenant dans la soixantaine, Eicher décrit le travail comme sa « drogue préférée ». Il maintient une empreinte matérielle délibérément légère — vivant par périodes à l’hôtel, gardant instruments et livres dans un garage près de Montreux — tout en restant très productif. Il chante en français, allemand, suisse allemand, anglais et parfois italien ou romanche, traitant la langue elle-même comme un autre instrument. En 2021, il a reçu le Grand Prix Suisse de Musique.</p>
+</section>
+
+<section id="contact">
+  <h2 data-fr="Management & Réservation" data-en="Management & Booking">Management & Réservation</h2>
+  <p data-fr="Ceci est un site d’information indépendant. Pour les demandes officielles de réservation, de presse et de management, veuillez utiliser les canaux officiels de l’artiste." data-en="This is an independent informational site. For official booking, press and management inquiries please use the artist’s official channels.">Ceci est un site d’information indépendant. Pour les demandes officielles de réservation, de presse et de management, veuillez utiliser les canaux officiels de l’artiste.</p>
+  <div class="contact-box">
+    <p><strong>Site officiel</strong><br><a href="https://www.stephan-eicher.com" style="color:var(--gold);">stephan-eicher.com</a></p>
+    <p style="margin-top:1.2rem;"><strong>Billetterie</strong><br>Ticketcorner (Suisse) · Fnac Spectacles & salles locales (France)</p>
+    <p style="margin-top:1.2rem; color:var(--muted); font-size:0.95rem;" data-fr="Toutes les informations de tournée sont à jour en novembre 2026 et susceptibles de changer." data-en="All tour information current as of November 2026 and subject to change.">Toutes les informations de tournée sont à jour en novembre 2026 et susceptibles de changer.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Stephan Eicher · <span data-fr="Biographie & aperçu de tournée" data-en="Artist biography & tour overview">Biographie & aperçu de tournée</span></p>
+  <p style="margin-top:0.6rem;"><span data-fr="Référence non officielle de style management" data-en="Unofficial management-style reference">Référence non officielle de style management</span> · <a href="https://www.stephan-eicher.com">Site officiel</a></p>
+  <p style="margin-top: 1.5rem; font-size: 0.75rem;"><a href="admin.html" style="color: var(--line); transition: var(--transition);" onmouseover="this.style.color='var(--admin-purple)'" onmouseout="this.style.color='var(--line)'">Admin Portal</a></p>
+</footer>
+
+<!-- ========== AUTH MODAL ========== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')" data-fr="Connexion" data-en="Login">Connexion</div>
+      <div class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')" data-fr="Créer un compte" data-en="Register">Créer un compte</div>
+    </div>
+    <div id="loginForm">
+      <label data-fr="Email" data-en="Email">Email</label>
+      <input type="email" id="loginEmail" placeholder="client@example.com" value="client@example.com">
+      <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
+      <input type="password" id="loginPass" placeholder="••••••••" value="client123">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('authModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
+        <button class="btn-primary" onclick="handleLogin()" data-fr="Se connecter" data-en="Log in">Se connecter</button>
+      </div>
+    </div>
+    <div id="registerForm" style="display: none;">
+      <label data-fr="Nom complet" data-en="Full Name">Nom complet</label>
+      <input type="text" id="regName" placeholder="Susanne" required>
+      <label data-fr="Email" data-en="Email">Email</label>
+      <input type="email" id="regEmail" placeholder="susanne@example.com" required>
+      <label data-fr="Mot de passe" data-en="Password">Mot de passe</label>
+      <input type="password" id="regPass" placeholder="••••••••" required>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal('authModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
+        <button class="btn-primary" onclick="handleRegister()" data-fr="S'inscrire" data-en="Register">S'inscrire</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlays for Buffer / Language / Logout -->
+<div class="dashboard-overlay" id="dashboardOverlay">
+  <div class="buffer-screen" id="bufferScreen">
+    <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">Welcome, Client</div>
+    <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="bufferFill"></div></div>
+  </div>
+  <div class="buffer-screen" id="langSwitchScreen">
+    <div class="buffer-ring"></div>
+    <div class="buffer-text" id="langSwitchText" style="font-size: 1.2rem; margin-top: 1rem;">Switching language...</div>
+    <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="langSwitchFill"></div></div>
+  </div>
+  <div class="buffer-screen" id="logoutScreen">
+    <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
+    <div class="buffer-text" id="logoutText" style="font-size: 1.8rem; color: var(--flux-blue); font-weight: 600;">Goodbye, Client</div>
+    <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for banking with Flux Bank.<br>You are being signed out...</div>
+  </div>
+</div>
+
+<!-- ========== FULL PAGE DASHBOARD ========== -->
+<div id="clientDashboard" class="dashboard-wrapper" style="display: none;">
+  <aside class="sidebar">
+    <div class="sidebar-logo">FLUX<span>.</span></div>
+    <div class="sidebar-menu">
+      <div class="menu-label">MAIN MENU</div>
+      <a href="#" class="menu-item active" onclick="switchView('overview')" id="nav-overview">
+        <span class="icon">📊</span> <span data-fr="Aperçu" data-en="Overview">Aperçu</span>
+      </a>
+      <a href="#" class="menu-item" onclick="switchView('portfolio')" id="nav-portfolio">
+        <span class="icon">📁</span> <span data-fr="Portefeuille" data-en="Portfolio">Portefeuille</span>
+      </a>
+    </div>
+    <div class="sidebar-menu" style="margin-top: auto;">
+      <a href="#" class="menu-item" onclick="triggerLogout()">
+        <span class="icon">🚪</span> <span data-fr="Déconnexion" data-en="Sign Out">Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Ask stocks or anything...">
+      </div>
+      <div class="user-profile">
+        <div class="avatar" id="dashAvatar">C</div>
+        <div class="user-info">
+          <strong id="dashUserFullName">Client</strong>
+          <span id="dashUserEmail">client@flux.com</span>
+        </div>
+      </div>
     </header>
 
-    <section class="biography">
-        <h2>Biographie</h2>
-        <p>D’une enfance rebelle près de Berne aux scènes de l’Olympia — une vie façonnée par la musique, les langues et un refus délibéré de se fixer.</p>
-        
-        <h3>Origines & Enfance</h3>
-        <p>Stephan Eicher est né le 17 août 1960 à Münchenbuchsee, une petite commune juste à l’extérieur de Berne. Sa mère était alsacienne ; son père, d’origine yéniche (jenisch), travaillait comme réparateur de radio-télévision et jouait du violon jazz pendant son temps libre. La musique était déjà présente dans la maison : la cave était remplie d’instruments, de synthétiseurs artisanaux et de magnétophones. À sept ans, on lui confie un accordéon trop grand pour lui ; il préfère rapidement la guitare.</p>
-        <p>C’était un enfant agité et solitaire qui avait du mal à l’école conventionnelle. À onze ans, il entre à l’École d’Humanité de Hasliberg. L’environnement était cosmopolite et plus libre, mais il se sentait toujours déplacé. À la mi-adolescence, il s’enfuit avec son professeur de dessin vers Hambourg avant d’être accepté, à dix-sept ans et sans baccalauréat, à la F+F Schule für Kunst und Design de Zurich — une académie d’art alternative axée sur la forme et la couleur. Il dira plus tard que cette école « lui a sauvé la vie ».</p>
-
-        <h2>Vie musicale</h2>
-        <p>Une chronologie sélective d’albums, de tournants et de collaborations en cours.</p>
-        <!-- You can add your detailed timeline here -->
-
-        <!-- Photo Gallery Section (Added for the images you uploaded) -->
-        <div class="photo-gallery">
-            <!-- Replace these URLs with the paths to the images you uploaded to GitHub -->
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Stephan_Eicher_2013.jpg/800px-Stephan_Eicher_2013.jpg" alt="Stephan Eicher Live">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Stephan_Eicher_2011.jpg/800px-Stephan_Eicher_2011.jpg" alt="Stephan Eicher Guitar">
+    <!-- View: Overview (Image 2 style) -->
+    <div id="view-overview" class="view-section">
+      <div class="overview-grid">
+        <!-- Balance Card -->
+        <div class="card balance-card">
+          <div class="card-header">
+            <span>Total Balance</span>
+            <span class="currency">EUR ▼</span>
+          </div>
+          <div class="balance-amount">0 €</div>
+          <div class="balance-account">FR76 1774 ... 6312 1784 387</div>
+          <div class="balance-actions">
+            <button class="btn-add-money" onclick="openBookingForm()">➕ Add Booking</button>
+            <button class="btn-transfer" onclick="openBookingForm()">➔ Transfer</button>
+          </div>
         </div>
-    </section>
 
-    <section class="tour-dates">
-        <h2>Actuel & À venir</h2>
-        <div class="date-card">
-            <div class="date">14 déc. 2026</div>
-            <div class="venue">Olympia, Paris</div>
-            <div class="status full">Complet</div>
+        <!-- Streak Card -->
+        <div class="card streak-card">
+          <div class="streak-header">
+            <span class="badge">0 days</span>
+            <span>Reach a 7 days streak ></span>
+          </div>
+          <div class="streak-days">
+            <div class="day"><span>Sun</span><div class="circle empty"></div></div>
+            <div class="day"><span>Mon</span><div class="circle empty"></div></div>
+            <div class="day"><span>Tue</span><div class="circle empty"></div></div>
+            <div class="day"><span>Wed</span><div class="circle empty"></div></div>
+            <div class="day"><span>Thu</span><div class="circle empty"></div></div>
+            <div class="day"><span>Fri</span><div class="circle empty"></div></div>
+            <div class="day"><span>Sat</span><div class="circle empty"></div></div>
+          </div>
         </div>
-        <div class="date-card">
-            <div class="date">09 févr. 2027</div>
-            <div class="venue">Zénith, Lille</div>
-            <div class="status available">Disponible</div>
-        </div>
-        <div class="date-card">
-            <div class="date">04 mars 2027</div>
-            <div class="venue">Halle Tony Garnier, Lyon</div>
-            <div class="status premiere">Première</div>
-        </div>
-    </section>
 
-    <script src="script.js"></script>
+        <!-- Recent Bookings / Transactions -->
+        <div class="card transactions-card">
+          <div class="card-header">
+            <span>Recent Bookings</span>
+            <span class="date">01 Aug 2026</span>
+          </div>
+          <div id="recentBookingsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View: Portfolio (Image 1 style) -->
+    <div id="view-portfolio" class="view-section" style="display: none;">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Holding</div>
+          <div class="stat-value">0€</div>
+          <div class="stat-change">+0.00%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Net Revenue</div>
+          <div class="stat-value">0€</div>
+          <div class="stat-change">+0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Quarterly Goal</div>
+          <div class="stat-value">0%</div>
+          <div class="stat-change">0€ / 1M€</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">New Orders</div>
+          <div class="stat-value">0</div>
+          <div class="stat-change">+0%</div>
+        </div>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <span>Portfolio Performance</span>
+            <div class="time-tabs">
+              <span>1D</span><span>1M</span><span>1Y</span>
+            </div>
+          </div>
+          <div class="chart-placeholder">
+            <svg viewBox="0 0 500 200" class="chart-svg">
+              <path d="M0,150 C50,150 100,100 150,120 C200,140 250,50 300,50 C350,50 400,150 450,120 C475,100 500,50 500,50" fill="none" stroke="#2ed47a" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card my-portfolio-card">
+          <div class="card-header">
+            <span>My Portfolio</span>
+          </div>
+          <div class="portfolio-list">
+            <div class="portfolio-item">
+              <div class="item-icon apple">🍎</div>
+              <div class="item-info"><strong>AAPL</strong><span>Apple Inc.</span></div>
+              <div class="item-value"><strong>0€</strong><span class="positive">+0%</span></div>
+            </div>
+            <div class="portfolio-item">
+              <div class="item-icon tesla">T</div>
+              <div class="item-info"><strong>TSLA</strong><span>Tesla Inc.</span></div>
+              <div class="item-value"><strong>0€</strong><span class="positive">+0%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-header"><span>Portfolio Overview</span></div>
+        <table class="portfolio-table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>Last Price</th>
+              <th>Change</th>
+              <th>Market Cap</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>AAPL</td><td>0 €</td><td class="positive">+0%</td><td>0 €</td><td>0</td></tr>
+            <tr><td>TSLA</td><td>0 €</td><td class="positive">+0%</td><td>0 €</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Booking Form Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <h3 data-fr="Nouvelle <span>réservation</span>" data-en="New <span>booking</span>">Nouvelle <span>réservation</span></h3>
+    <label data-fr="Date du concert" data-en="Concert date">Date du concert</label>
+    <input type="date" id="bookingDate">
+    <label data-fr="Lieu" data-en="Venue">Lieu</label>
+    <input type="text" id="bookingVenue" placeholder="Ex: Olympia, Paris">
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('bookingModal')" data-fr="Annuler" data-en="Cancel">Annuler</button>
+      <button class="btn-primary" onclick="submitBooking()" data-fr="Réserver" data-en="Book">Réserver</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
