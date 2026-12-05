@@ -99,7 +99,7 @@
 <!-- Overlays for Buffer / Language / Logout -->
 <div class="dashboard-overlay" id="dashboardOverlay">
   <div class="buffer-screen" id="bufferScreen">
-    <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">Welcome, Client</div>
+    <div class="buffer-text" id="bufferText" style="font-size: 2.5rem; color: var(--text); font-weight: 300;">👋 Welcome, Client 👋</div>
     <div class="buffer-bar" style="margin-top: 2rem;"><div class="fill" id="bufferFill"></div></div>
   </div>
   <div class="buffer-screen" id="langSwitchScreen">
@@ -110,16 +110,16 @@
   <div class="buffer-screen" id="logoutScreen">
     <div style="font-size: 4rem; margin-bottom: 1rem;">👋</div>
     <div class="buffer-text" id="logoutText" style="font-size: 1.8rem; color: var(--flux-blue); font-weight: 600;">Goodbye, Client</div>
-    <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for banking with Flux Bank.<br>You are being signed out...</div>
+    <div class="buffer-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Thank you for being a fan.<br>You are being signed out...</div>
   </div>
 </div>
 
 <!-- ========== FULL PAGE DASHBOARD ========== -->
 <div id="clientDashboard" class="dashboard-wrapper" style="display: none;">
   <aside class="sidebar">
-    <div class="sidebar-logo">FLUX<span>.</span></div>
+    <div class="sidebar-logo">STEPHAN<span>EICHER</span></div>
     <div class="sidebar-menu">
-      <div class="menu-label">MAIN MENU</div>
+      <div class="menu-label" data-fr="MENU PRINCIPAL" data-en="MAIN MENU">MENU PRINCIPAL</div>
       <a href="#" class="menu-item active" onclick="switchView('overview')" id="nav-overview">
         <span class="icon">📊</span> <span data-fr="Aperçu" data-en="Overview">Aperçu</span>
       </a>
@@ -138,7 +138,7 @@
     <header class="top-header">
       <div class="search-bar">
         <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Ask stocks or anything...">
+        <input type="text" placeholder="Ask about Stephan Eicher...">
       </div>
       <div class="user-profile">
         <div class="avatar" id="dashAvatar">C</div>
@@ -149,8 +149,31 @@
       </div>
     </header>
 
-    <!-- View: Overview (Image 2 style) -->
+    <!-- View: Overview -->
     <div id="view-overview" class="view-section">
+      
+      <!-- Daily Clicker Section -->
+      <div class="card clicker-card">
+        <div class="clicker-content">
+          <div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;" data-fr="Bonus Quotidien" data-en="Daily Fan Bonus">Bonus Quotidien</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;" data-fr="Cliquez 6 fois pour gagner 25€ par clic !" data-en="Click 6 times to earn 25€ per click!">Cliquez 6 fois pour gagner 25€ par clic !</p>
+            <div id="clickerStatus" style="color: var(--accent-green); font-weight: 600; margin-bottom: 1rem;">0 / 6 Clicks Today</div>
+          </div>
+          <div class="click-area">
+            <button id="clickerBtn" onclick="handleClicker()" class="click-circle">
+              <span style="font-size: 3rem;">🎸</span>
+              <span style="display: block; font-weight: bold; margin-top: 0.5rem;">+25€</span>
+            </button>
+          </div>
+          <div class="contact-management">
+            <button class="btn-contact" onclick="contactManagement()">
+              <span>📧</span> <span data-fr="Contacter le Management" data-en="Contact Management">Contacter le Management</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="overview-grid">
         <!-- Balance Card -->
         <div class="card balance-card">
@@ -158,7 +181,7 @@
             <span>Total Balance</span>
             <span class="currency">EUR ▼</span>
           </div>
-          <div class="balance-amount">0 €</div>
+          <div class="balance-amount" id="displayBalance">0 €</div>
           <div class="balance-account">FR76 1774 ... 6312 1784 387</div>
           <div class="balance-actions">
             <button class="btn-add-money" onclick="openBookingForm()">➕ Add Booking</button>
@@ -169,7 +192,7 @@
         <!-- Streak Card -->
         <div class="card streak-card">
           <div class="streak-header">
-            <span class="badge">0 days</span>
+            <span class="badge" id="streakBadge">0 days</span>
             <span>Reach a 7 days streak ></span>
           </div>
           <div class="streak-days">
@@ -183,25 +206,23 @@
           </div>
         </div>
 
-        <!-- Recent Bookings / Transactions -->
+        <!-- Recent Bookings -->
         <div class="card transactions-card">
           <div class="card-header">
             <span>Recent Bookings</span>
             <span class="date">01 Aug 2026</span>
           </div>
-          <div id="recentBookingsList">
-            <!-- Populated by JS -->
-          </div>
+          <div id="recentBookingsList"></div>
         </div>
       </div>
     </div>
 
-    <!-- View: Portfolio (Image 1 style) -->
+    <!-- View: Portfolio -->
     <div id="view-portfolio" class="view-section" style="display: none;">
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-label">Total Holding</div>
-          <div class="stat-value">0€</div>
+          <div class="stat-value" id="portBalance">0€</div>
           <div class="stat-change">+0.00%</div>
         </div>
         <div class="stat-box">
@@ -237,9 +258,7 @@
         </div>
 
         <div class="card my-portfolio-card">
-          <div class="card-header">
-            <span>My Portfolio</span>
-          </div>
+          <div class="card-header"><span>My Portfolio</span></div>
           <div class="portfolio-list">
             <div class="portfolio-item">
               <div class="item-icon apple">🍎</div>
@@ -259,13 +278,7 @@
         <div class="card-header"><span>Portfolio Overview</span></div>
         <table class="portfolio-table">
           <thead>
-            <tr>
-              <th>Stock</th>
-              <th>Last Price</th>
-              <th>Change</th>
-              <th>Market Cap</th>
-              <th>Volume</th>
-            </tr>
+            <tr><th>Stock</th><th>Last Price</th><th>Change</th><th>Market Cap</th><th>Volume</th></tr>
           </thead>
           <tbody>
             <tr><td>AAPL</td><td>0 €</td><td class="positive">+0%</td><td>0 €</td><td>0</td></tr>
