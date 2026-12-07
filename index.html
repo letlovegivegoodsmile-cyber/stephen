@@ -305,6 +305,30 @@
   </div>
 </div>
 
+<!-- ========== FLOATING CONTACT WIDGET ========== -->
+<div class="se-chat-widget" id="seChatWidget">
+  <div class="se-chat-panel" id="seChatPanel">
+    <div class="se-chat-header">
+      <div>
+        <strong>Contact Management</strong>
+        <span>Send a message now</span>
+      </div>
+      <button class="se-chat-close" onclick="seToggleChat()" aria-label="Close">✕</button>
+    </div>
+    <form class="se-chat-form" id="seChatForm" onsubmit="seSendMessage(event)">
+      <input type="text" id="seChatName" placeholder="Your name" required>
+      <input type="email" id="seChatEmail" placeholder="Your email" required>
+      <textarea id="seChatMsg" placeholder="Your message..." rows="4" required></textarea>
+      <input type="hidden" name="access_key" value="648fcac4-5506-407e-a04c-3b4707e7b910">
+      <button type="submit" class="se-chat-send">Send message</button>
+      <div class="se-chat-status" id="seChatStatus"></div>
+    </form>
+  </div>
+  <button class="se-chat-bubble" onclick="seToggleChat()" aria-label="Contact management">
+    <span class="se-chat-icon">💬</span>
+  </button>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
