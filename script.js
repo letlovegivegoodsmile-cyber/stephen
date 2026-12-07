@@ -273,21 +273,17 @@ function saveClickerData(data) {
 function handleClicker() {
   const data = getClickerData();
   
-  // Check if waiting for reset
   if (data.clicks >= 6 && Date.now() < data.nextReset) {
     return;
   }
 
-  // If time is up, reset clicks
   if (Date.now() >= data.nextReset) {
     data.clicks = 0;
   }
 
-  // Add 25€
   data.clicks += 1;
   data.balance += 25;
   
-  // If reached 6 clicks, set 24hr timer
   if (data.clicks >= 6) {
     data.nextReset = Date.now() + (24 * 60 * 60 * 1000);
   }
@@ -361,13 +357,11 @@ function renderCustomerDashboard() {
   document.getElementById('dashUserEmail').textContent = session.email;
   document.getElementById('dashAvatar').textContent = session.name.charAt(0).toUpperCase();
 
-  // Update Balances
   const clickerData = getClickerData();
   document.getElementById('displayBalance').textContent = `${clickerData.balance} €`;
   document.getElementById('portBalance').textContent = `${clickerData.balance}€`;
   document.getElementById('streakBadge').textContent = `${Math.min(clickerData.clicks, 6)} days`;
 
-  // Load Bookings
   const allBookings = loadBookings();
   const myBookings = allBookings.filter(b => b.clientEmail === session.email);
   
@@ -421,7 +415,7 @@ function submitBooking() {
 }
 
 /* ============================================================
-   ADMIN LOGIC (Kept for admin.html)
+   ADMIN LOGIC
    ============================================================ */
 function handleAdminLogin() {
   const user = document.getElementById('adminUser').value.trim();
@@ -541,7 +535,7 @@ function adminDeleteBooking(id) {
 }
 
 /* ============================================================
-   INIT
+   INIT & FLOATING CONTACT WIDGET
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   if (isAdminPage) {
@@ -557,9 +551,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-/* ============================================================
-   FLOATING CONTACT WIDGET
-   ============================================================ */
 function seToggleChat() {
   const panel = document.getElementById('seChatPanel');
   if (!panel) return;
