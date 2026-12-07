@@ -2,7 +2,7 @@
 
 An independent, multilingual, dark-themed management and informational website for the Swiss artist Stephan Eicher. 
 
-This project includes a public-facing biography and tour site, a simulated customer login dashboard (featuring a ticket countdown), and a separate secure admin panel to manage bookings.
+This project includes a public-facing biography and tour site, a simulated customer login dashboard (featuring a ticket countdown), a separate secure admin panel to manage bookings, and a floating Web3Forms contact widget.
 
 ## Features
 
@@ -17,6 +17,9 @@ This project includes a public-facing biography and tour site, a simulated custo
   - Isolated login screen.
   - Dashboard statistics (Total, Confirmed, Pending).
   - Full booking management table to confirm statuses or delete bookings.
+- **Floating Contact Widget**:
+  - Pops up automatically on the right side of the screen.
+  - Integrates with Web3Forms for direct email delivery to the management team without needing a backend.
 - **Data Persistence**: Bookings are synced in real-time between the customer dashboard and the admin panel using the browser's `localStorage`.
 
 ## Project Structure
