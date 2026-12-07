@@ -556,3 +556,55 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lp) lp.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
   }
 });
+
+/* ============================================================
+   FLOATING CONTACT WIDGET
+   ============================================================ */
+function seToggleChat() {
+  const panel = document.getElementById('seChatPanel');
+  if (!panel) return;
+  panel.classList.toggle('open');
+}
+
+function seSendMessage(e) {
+  e.preventDefault();
+  const form = document.getElementById('seChatForm');
+  const status = document.getElementById('seChatStatus');
+  const btn = form.querySelector('.se-chat-send');
+  const name = document.getElementById('seChatName').value.trim();
+  const email = document.getElementById('seChatEmail').value.trim();
+  const msg = document.getElementById('seChatMsg').value.trim();
+
+  status.textContent = 'Sending...';
+  status.className = 'se-chat-status';
+  btn.disabled = true;
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: form.querySelector('input[name="access_key"]').value,
+      subject: 'New message from website — Stephan Eicher',
+      from_name: name,
+      email: email,
+      message: msg
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      status.textContent = currentLang === 'fr' ? 'Message envoyé ✓' : 'Message sent ✓';
+      status.className = 'se-chat-status ok';
+      form.reset();
+      setTimeout(() => seToggleChat(), 1800);
+    } else {
+      status.textContent = currentLang === 'fr' ? 'Erreur. Réessayez.' : 'Error. Try again.';
+      status.className = 'se-chat-status err';
+    }
+  })
+  .catch(() => {
+    status.textContent = currentLang === 'fr' ? 'Erreur réseau.' : 'Network error.';
+    status.className = 'se-chat-status err';
+  })
+  .finally(() => { btn.disabled = false; });
+}
