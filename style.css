@@ -342,7 +342,7 @@ footer a { color: var(--gold); text-decoration: none; }
   /* Navbar Mobile Fix */
   nav { flex-direction: column; align-items: flex-start; padding: 1rem 5%; }
   nav ul { flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-  .nav-auth { position: absolute; top: 1.1rem; right: 5%; } /* Keeps Connexion aligned right */
+  .nav-auth { position: absolute; top: 1.1rem; right: 5%; }
   
   /* Sidebar becomes bottom nav */
   .sidebar { 
